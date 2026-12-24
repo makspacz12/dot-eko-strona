@@ -1,0 +1,78 @@
+---
+// Map of the 16 voivodeships. It lights up region by region and shows which regional fund
+// runs the Czyste Powietrze programme there. Works as a plain picture without JavaScript.
+import { mapViewBox, regions } from '../data/map';
+---
+
+<figure class="map" data-map>
+  <div class="stage">
+    <svg class="base" viewBox={mapViewBox} role="img" aria-label="Mapa Polski z podziałem na 16 województw">
+      {
+        regions.map((region, i) => (
+          <path d={region.d} data-id={region.id} data-fund={region.fund} style={`--i:${i}`}>
+            <title>{`województwo ${region.name}, fundusz wojewódzki ${region.fund}`}</title>
+          </path>
+        ))
+      }
+    </svg>
+    <svg class="light" viewBox={mapViewBox} aria-hidden="true"><path d=""></path></svg>
+    <svg class="light" viewBox={mapViewBox} aria-hidden="true"><path d=""></path></svg>
+  </div>
+  <figcaption>
+    <label>
+      <span class="sr">Wybierz województwo</span>
+      <select data-region>
+        <option value="">16 województw</option>
+        {regions.map((region) => <option value={region.id}>{region.name}</option>)}
+      </select>
+    </label>
+    <p data-line>Wnioski prowadzimy zdalnie w każdym z nich.</p>
+  </figcaption>
+</figure>
+
+<script>
+  import '../scripts/map';
+</script>
+
+<style>
+  .map { width: 100%; max-width: 470px; margin-inline: auto; }
+  .stage { position: relative; }
+  svg { display: block; width: 100%; height: auto; overflow: visible; }
+  path { stroke: var(--ink); stroke-width: 1.1; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+  .base path {
+    fill: rgba(255, 255, 255, 0.78);
+    cursor: pointer;
+    /* The map assembles itself once, region by region, when the page opens */
+    animation: appear 0.5s var(--ease) backwards;
+    animation-delay: calc(var(--i) * 55ms + 120ms);
+  }
+  @keyframes appear {
+    from { opacity: 0; }
+  }
+  /* Highlight of the current region: two stacked layers that cross-fade. Only their opacity
+     changes, which the browser can do without repainting anything. */
+  .light { position: absolute; inset: 0; opacity: 0; pointer-events: none; transition: opacity 0.5s var(--ease); will-change: opacity; }
+  .light.show { opacity: 1; }
+  .light path { fill: var(--pen); }
+
+  figcaption { display: grid; justify-items: center; gap: 6px; margin-top: 14px; text-align: center; }
+  select {
+    appearance: none;
+    -webkit-appearance: none;
+    min-height: 44px;
+    max-width: 100%;
+    padding: 8px 40px 8px 16px;
+    border: 1.5px solid var(--ink);
+    border-radius: 10px;
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%2314223a' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+        right 14px center / 12px 8px no-repeat,
+      rgba(255, 255, 255, 0.86);
+    color: var(--ink);
+    font: 650 1.1rem/1.2 var(--sans);
+    letter-spacing: -0.01em;
+    cursor: pointer;
+  }
+  figcaption p { min-height: 3em; max-width: 24em; color: #2c3b55; font-size: 1rem; line-height: 1.45; }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+</style>

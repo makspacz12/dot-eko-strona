@@ -1,5 +1,6 @@
 // Structured data (schema.org) for search engines. Everything here repeats what the page shows.
-import { area, company, contact, offer, owner, seo } from '../data/site';
+import { company, contact, offer, owner, seo } from '../data/site';
+import { regions } from '../data/map';
 import { businessPlans, faq, priceGroups } from '../data/content';
 
 const price = (text: string): string => text.replace(/[^\d]/g, '');
@@ -28,7 +29,7 @@ export function buildSchema(url: string, image: string): object {
     },
     areaServed: [
       { '@type': 'Country', name: 'Polska' },
-      ...area.places.filter((p) => !/Polska/.test(p)).map((name) => ({ '@type': /województwo/.test(name) ? 'AdministrativeArea' : 'City', name })),
+      ...regions.map((region) => ({ '@type': 'AdministrativeArea', name: `województwo ${region.name}` })),
     ],
     sameAs: [contact.facebook],
     knowsAbout: ['Czyste Powietrze', 'Moje Ciepło', 'Przydomowe Magazyny Energii', 'Mikroretencja', 'Grant OZE', 'Agroenergia', 'dotacje na pompy ciepła', 'dotacje na fotowoltaikę i magazyny energii'],

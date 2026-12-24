@@ -1,58 +1,36 @@
 ---
 import clouds from '../assets/clouds.webp';
 import Icon from './Icon.astro';
+import PolandMap from './PolandMap.astro';
 import { contact, hero } from '../data/site';
-import { programs } from '../data/programs';
 import { pl } from '../lib/typo';
-
-// Named programmes only; the catch-all entry stays out of the hero
-const handled = programs.filter((p) => p.id !== 'inne');
 ---
 
 <section class="hero" id="start">
-  <div class="sky" aria-hidden="true" style={`--clouds:url(${clouds.src})`}>
-    <div class="clouds far"></div>
-    <div class="clouds near"></div>
-  </div>
+  <div class="sky" aria-hidden="true" style={`--clouds:url(${clouds.src})`}></div>
 
   <div class="wrap">
-    <h1>
-      {hero.title.map((line) => <span>{pl(line)}</span>)}
-    </h1>
-    <p class="lead">{pl(hero.lead)}</p>
-    <div class="cta">
-      <a class="btn btn-solid" href={`tel:${contact.tel}`}>
-        <Icon name="phone" />
-        Zadzwoń: {contact.phone}
-      </a>
-      <a class="btn btn-line" href={`mailto:${contact.emailBusiness}?subject=${encodeURIComponent('Współpraca dla firmy')}`}>
-        Napisz do nas
-      </a>
-    </div>
-    <p class="private">
-      {pl(hero.privateLink.before)}{' '}
-      <a href="#dla-domu">{pl(hero.privateLink.label)}</a>
-    </p>
-
-    <ol class="flow" aria-label="Jak to działa">
-      {
-        hero.flow.map((step, i) => (
-          <li class:list={{ us: i === 1 }}>
-            <span class="chip">
-              <Icon name={step.icon} size={26} />
-            </span>
-            <strong>{step.title}</strong>
-            <span>{pl(step.text)}</span>
-          </li>
-        ))
-      }
-    </ol>
-
-    <div class="handled">
-      <span>Obsługujemy programy</span>
-      <ul>
-        {handled.map((p) => <li>{p.name}</li>)}
-      </ul>
+    <div class="top">
+      <div class="text">
+        <h1>
+          {hero.title.map((line) => <span>{pl(line)}</span>)}
+        </h1>
+        <p class="lead">{pl(hero.lead)}</p>
+        <div class="cta">
+          <a class="btn btn-solid" href={`tel:${contact.tel}`}>
+            <Icon name="phone" />
+            Zadzwoń: {contact.phone}
+          </a>
+          <a class="btn btn-line" href={`mailto:${contact.emailBusiness}?subject=${encodeURIComponent('Współpraca dla firmy')}`}>
+            Napisz do nas
+          </a>
+        </div>
+        <p class="private">
+          {pl(hero.privateLink.before)}{' '}
+          <a href="#dla-domu">{pl(hero.privateLink.label)}</a>
+        </p>
+      </div>
+      <PolandMap />
     </div>
   </div>
 </section>
@@ -61,110 +39,48 @@ const handled = programs.filter((p) => p.id !== 'inne');
   .hero {
     position: relative;
     isolation: isolate;
-    padding-top: clamp(120px, 12vw, 176px);
+    padding-top: clamp(112px, 11vw, 160px);
     padding-bottom: clamp(56px, 7vw, 96px);
-    text-align: center;
     overflow: hidden;
     overflow: clip;
   }
 
-  /* ---------- Sky ---------- */
+  /* ---------- Sky: a still picture, so the page costs nothing to keep on screen ---------- */
   .sky {
     position: absolute;
     inset: 0;
     z-index: -1;
     background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 40%, #eaf1f8 76%, var(--bg) 100%);
-    overflow: hidden;
   }
-  .clouds {
-    position: absolute;
-    left: 0;
-    width: 200%;
-    background-image: var(--clouds);
-    background-repeat: repeat-x;
-    background-size: 50% 100%;
-    will-change: transform;
-    animation: drift linear infinite;
-  }
-  .clouds.far { top: 2%; height: 44%; opacity: 0.7; animation-duration: 260s; }
-  .clouds.near { top: 30%; height: 66%; opacity: 0.85; animation-duration: 160s; animation-direction: reverse; }
-  @keyframes drift {
-    from { transform: translate3d(0, 0, 0); }
-    to { transform: translate3d(-50%, 0, 0); }
-  }
+  .sky::before,
+  .sky::after { content: ''; position: absolute; left: 0; right: 0; background: var(--clouds) repeat-x; }
+  /* Fixed heights keep the clouds in proportion on tall phone screens; the texture repeats sideways without a seam */
+  .sky::before { top: 10px; height: 380px; background-size: auto 100%; background-position: 220px 0; opacity: 0.7; }
+  .sky::after { top: 250px; height: 560px; background-size: auto 100%; background-position: -340px 0; opacity: 0.85; }
 
-  /* ---------- Headline ---------- */
+  /* ---------- Headline and map ---------- */
+  .top {
+    display: grid;
+    grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
+    gap: clamp(28px, 5vw, 72px);
+    align-items: center;
+  }
   h1 {
-    max-width: 15.5em;
-    margin-inline: auto;
-    font-size: clamp(2.35rem, 5.2vw, 4.25rem);
+    font-size: clamp(2.35rem, 4.9vw, 4.1rem);
     line-height: 1.04;
     letter-spacing: -0.04em;
     font-weight: 700;
   }
   h1 span { display: block; }
   h1 span:first-child { color: var(--pen); }
-  .lead { margin: 26px auto 0; max-width: 33em; color: #2c3b55; font-size: clamp(1.1rem, 1.6vw, 1.28rem); }
-  .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
-
-  .private { margin-top: 14px; font-size: 1rem; color: var(--ink-soft); }
+  .lead { margin-top: 24px; max-width: 30em; color: #2c3b55; font-size: clamp(1.1rem, 1.6vw, 1.28rem); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+  .private { margin-top: 12px; font-size: 1rem; color: var(--ink-soft); }
   .private a { display: inline-block; padding-block: 10px; color: var(--pen); font-weight: 600; text-underline-offset: 3px; }
 
-  /* ---------- The offer in three steps ---------- */
-  .flow {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 44px;
-    max-width: 1000px;
-    margin: clamp(48px, 6vw, 80px) auto 0;
-    text-align: left;
-  }
-  .flow li {
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    padding: 26px 26px 28px;
-    background: rgba(255, 255, 255, 0.86);
-    border: 1px solid rgba(20, 34, 58, 0.1);
-    border-radius: 20px;
-    box-shadow: 0 24px 50px -36px rgba(20, 34, 58, 0.6);
-    font-size: 1.05rem;
-    color: var(--ink-soft);
-  }
-  .flow strong { margin-top: 14px; font-size: 1.3rem; font-weight: 650; letter-spacing: -0.02em; color: var(--ink); }
-  .chip { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--dusty-light); color: var(--ink); }
-  /* The middle step is the company itself */
-  .flow .us { background: var(--ink); border-color: var(--ink); color: #c5d2e3; }
-  .flow .us strong { color: #fff; }
-  .flow .us .chip { background: var(--pen); color: #fff; }
-  /* Arrow between the steps */
-  .flow li + li::before {
-    content: '';
-    position: absolute;
-    left: -31px;
-    top: 50%;
-    width: 12px;
-    height: 12px;
-    border-top: 2.5px solid var(--ink);
-    border-right: 2.5px solid var(--ink);
-    transform: translateY(-50%) rotate(45deg);
-  }
-
-  .handled { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 18px; margin-top: clamp(36px, 4.5vw, 56px); }
-  .handled > span { font-size: 0.95rem; color: var(--ink-soft); }
-  .handled ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
-  .handled li { padding: 7px 14px; border: 1px solid rgba(20, 34, 58, 0.22); border-radius: 999px; background: rgba(255, 255, 255, 0.6); font-size: 0.95rem; font-weight: 500; }
-
-  @media (max-width: 900px) {
-    .flow { gap: 34px; }
-    .flow li { padding: 20px; }
-    .flow li + li::before { left: -24px; }
-  }
-  @media (max-width: 700px) {
-    .flow { grid-template-columns: minmax(0, 1fr); gap: 34px; max-width: 460px; }
-    .flow li { padding: 24px; }
-    .flow li + li::before { left: 50%; top: -23px; transform: translateX(-50%) rotate(135deg); }
+  @media (max-width: 1020px) {
+    .top { grid-template-columns: minmax(0, 1fr); }
+    .lead { max-width: 34em; }
   }
   @media (max-width: 520px) {
     .cta .btn { flex: 1 1 100%; }

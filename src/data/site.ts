@@ -39,16 +39,10 @@ export const nav = [
 export const rulesNote = 'Kwoty i terminy podajemy według zasad z grudnia 2026 r.';
 
 export const hero = {
-  title: ['Ty montujesz.', 'My zajmujemy się dotacją Twojego klienta.'],
-  lead: 'Dot-Eko to zewnętrzny dział dotacji dla firm, które instalują pompy ciepła, fotowoltaikę i magazyny energii. Przygotowujemy i rozliczamy wnioski Twoich klientów w całej Polsce.',
+  title: ['Wnioski o dotacje.', 'Zdalnie, w całej Polsce.'],
+  lead: 'Przygotowujemy, składamy i rozliczamy wnioski o dotacje na pompy ciepła, fotowoltaikę, magazyny energii i ocieplenie domu. Dla firm, które instalują te urządzenia, jesteśmy zewnętrznym działem dotacji.',
   // Most of the company's Facebook posts speak to private applicants, so they get a way in on the first screen
   privateLink: { before: 'Wniosek dla własnego domu albo gospodarstwa?', label: 'Zobacz ofertę dla osób prywatnych' },
-  // The whole offer in three steps, shown right under the headline
-  flow: [
-    { icon: 'tools', title: 'Twoja firma', text: 'Sprzedaje i montuje instalację.' },
-    { icon: 'doc', title: 'Dot-Eko', text: 'Przygotowuje, składa i rozlicza wniosek.' },
-    { icon: 'coins', title: 'Twój klient', text: 'Dostaje dotację na konto.' },
-  ],
 } as const;
 
 export const stats = [
@@ -135,22 +129,4 @@ export const seo = {
   title: 'Dot-Eko. Wnioski o dotacje dla firm i właścicieli domów w całej Polsce',
   description:
     'Dot-Eko przygotowuje i rozlicza wnioski o dotacje: Czyste Powietrze, Moje Ciepło, magazyny energii. Zdalnie, dla firm i właścicieli domów w całej Polsce.',
-};
-
-/** Where the company works: one row in the contact list, plus structured data and llms.txt. */
-export const area = {
-  text: 'Zdalnie w całej Polsce, w każdym województwie. Z siedziby najbliżej mamy do miejscowości: Ostrowiec Świętokrzyski, Skarżysko-Kamienna, Wąchock, Iłża, Kielce i Radom (świętokrzyskie i mazowieckie).',
-  places: [
-    'Starachowice',
-    'Ostrowiec Świętokrzyski',
-    'Skarżysko-Kamienna',
-    'Wąchock',
-    'Iłża',
-    'Kielce',
-    'Radom',
-    'województwo świętokrzyskie',
-    'województwo mazowieckie',
-    'cała Polska',
-  ],
-  fundsNote: 'Obsługujemy wnioski do wszystkich wojewódzkich funduszy ochrony środowiska, między innymi w Kielcach i w Warszawie.',
 };

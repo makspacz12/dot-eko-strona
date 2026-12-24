@@ -12,9 +12,9 @@ rng = np.random.default_rng(11)
 def octave(cells_x: int, cells_y: int) -> np.ndarray:
     # Random grid that repeats in x, upscaled smoothly: one octave of value noise
     grid = rng.random((cells_y + 3, cells_x), dtype=np.float32)
-    grid = np.concatenate([grid, grid[:, :3]], axis=1)  # wrap columns so the upscaled field tiles
-    big = cv2.resize(grid, (int(W * (cells_x + 3) / cells_x), H), interpolation=cv2.INTER_CUBIC)
-    return big[:, :W]
+    # Three copies side by side, upscaled together; the middle copy then repeats exactly every W pixels
+    big = cv2.resize(np.tile(grid, (1, 3)), (3 * W, H), interpolation=cv2.INTER_CUBIC)
+    return big[:, W : 2 * W]
 
 
 field = np.zeros((H, W), np.float32)
@@ -27,11 +27,12 @@ field /= total
 
 # Clouds are flatter than they are tall and thin out towards the bottom of the texture
 y = np.linspace(0, 1, H, dtype=np.float32)[:, None]
-envelope = np.clip(1.15 - 0.9 * y, 0, 1) * np.clip(y * 6, 0, 1)
+# and fade out completely at the top and bottom edge, so a layer never shows a hard border
+envelope = np.clip(1.15 - 0.9 * y, 0, 1) * np.clip(y * 6, 0, 1) * np.clip((1 - y) * 5, 0, 1)
 lo, hi = 0.50, 0.68
 alpha = np.clip((field - lo) / (hi - lo), 0, 1)
 alpha = alpha * alpha * (3 - 2 * alpha) * envelope
-alpha = cv2.GaussianBlur(alpha, (0, 0), 2)
+alpha = cv2.GaussianBlur(np.tile(alpha, (1, 3)), (0, 0), 2)[:, W : 2 * W]  # blur across the seam as well
 
 # White with a faint warm underside
 shade = np.clip((field - lo) / (hi - lo), 0, 1)

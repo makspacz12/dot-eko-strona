@@ -13,9 +13,16 @@ Podgląd: https://makspacz12.github.io/dot-eko-strona/
 - **Font** Hanken Grotesk hostowany lokalnie (plik variable, tylko Latin i Latin Extended).
 - **GitHub Actions** buduje stronę i wdraża ją na GitHub Pages po każdym pushu do `main`.
 
-Cała strona waży około 160 KB razem z fontem i grafiką nieba. JavaScript to dwa krótkie skrypty:
-liczniki w pasku z liczbami oraz chowanie przycisku WhatsApp na pierwszym ekranie telefonu.
-Bez JavaScriptu strona pokazuje komplet treści.
+Cała strona waży około 195 KB razem z fontem, grafiką nieba i mapą. JavaScript to trzy krótkie skrypty:
+mapa województw na pierwszym ekranie, liczniki w pasku z liczbami oraz chowanie przycisku WhatsApp
+na pierwszym ekranie telefonu. Bez JavaScriptu strona pokazuje komplet treści.
+
+## Płynność
+
+Nic na stronie nie animuje się bez przerwy na dużej powierzchni. Niebo jest nieruchomym obrazem,
+a podświetlenie województwa na mapie to dwie małe warstwy, które zmieniają tylko przezroczystość.
+Poprzednia wersja z płynącymi chmurami i rozmyciem pod menu wymagała około cztery razy więcej pracy
+przeglądarki przy przewijaniu. Mapa zatrzymuje się, gdy nie widać jej na ekranie.
 
 ## Uruchomienie
 
@@ -37,6 +44,7 @@ Teksty są w plikach danych, nie w komponentach:
 | `src/data/site.ts` | dane firmy, kontakt, menu, nagłówek, liczby, oferta, kroki współpracy, część dla właścicieli domów, blok o właścicielce, obszar działania (wiersz w kontakcie), tytuł i opis dla wyszukiwarek |
 | `src/data/programs.ts` | programy dotacyjne: kwoty, warunki, terminy, ceny usług |
 | `src/data/content.ts` | pakiety dla firm, cennik, opinie, częste pytania |
+| `src/data/map.ts` | kontury 16 województw i siedziby funduszy wojewódzkich; plik generuje `tools/map.py` |
 
 Komponenty są w `src/components/`, style wspólne w `src/styles/global.css`.
 Funkcja `pl()` z `src/lib/typo.ts` pilnuje polskiej typografii (spójniki nie zostają na końcu linii).
@@ -85,5 +93,6 @@ w kroku budowania albo zmień wartości domyślne w `astro.config.mjs`.
 
 ## Źródła treści
 
+Kontury województw: Natural Earth (domena publiczna), przez pakiet datamaps (licencja MIT).
 Strona firmy na Facebooku (posty, opinie, cennik 2026), odpis z Krajowego Rejestru Sądowego,
 wpis w Bazie Usług Rozwojowych PARP oraz komunikaty NFOŚiGW i WFOŚiGW o programach.
