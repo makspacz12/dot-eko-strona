@@ -1,5 +1,5 @@
 ---
-import { steps } from '../data/site';
+import { steps, stepsLead, stepsNote } from '../data/site';
 import { pl } from '../lib/typo';
 ---
 
@@ -7,7 +7,7 @@ import { pl } from '../lib/typo';
   <div class="wrap">
     <div class="section-head">
       <h2>Jak wygląda współpraca</h2>
-      <p class="lead">{pl('Cztery kroki od pierwszej rozmowy do wypłaty dotacji dla Twojego klienta.')}</p>
+      <p class="lead">{pl(stepsLead)}</p>
     </div>
     <ol>
       {
@@ -19,6 +19,7 @@ import { pl } from '../lib/typo';
         ))
       }
     </ol>
+    <p class="note">{pl(stepsNote)}</p>
   </div>
 </section>
 
@@ -53,6 +54,7 @@ import { pl } from '../lib/typo';
   }
   h3 { font-size: 1.35rem; margin-bottom: 8px; }
   p { color: var(--ink-soft); }
+  .note { max-width: 46em; margin-top: clamp(28px, 4vw, 44px); padding-top: 20px; border-top: 1px solid var(--rule); }
 
   /* The line draws itself as the steps scroll into view, where the browser supports it */
   @supports (animation-timeline: view()) {

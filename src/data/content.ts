@@ -31,12 +31,18 @@ export const priceGroups = [
   },
 ];
 
-// Short excerpts from public recommendations on the company's Facebook page.
+// Excerpts from the public recommendations on the company's Facebook page,
+// signed with the authors' names exactly as Facebook shows them. Full texts stay on Facebook.
 export const reviews = [
-  { quote: 'Mega fachowo, szybko i profesjonalnie! Polecamy! Współpraca to przyjemność.', author: 'Jarosław K.', date: 'grudzień 2021' },
-  { quote: 'Wniosek o dofinansowanie przygotowany w ciągu 2 dni. Wszystkie kwestie wyjaśnione.', author: 'Kamil S.', date: 'sierpień 2024' },
-  { quote: 'Profesjonalna pomoc na każdym kroku przy wypełnianym wniosku, super kontakt.', author: 'Marcin K.', date: 'marzec 2024' },
-  { quote: 'Bardzo szybki i rzetelny kontakt mailowy jak i telefoniczny.', author: 'Krzysztof F.', date: 'wrzesień 2022' },
+  { quote: 'Wniosek o dofinansowanie przygotowany w ciągu 2 dni. Wszystkie kwestie wyjaśnione.', author: 'Kamil Stańko' },
+  { quote: 'Profesjonalna pomoc na każdym kroku przy wypełnianym wniosku, super kontakt.', author: 'Marcin Kumor' },
+  { quote: 'Mega fachowo, szybko i profesjonalnie! Polecamy! Współpraca to przyjemność.', author: 'Jarosław Komorowski' },
+  { quote: 'Bardzo szybki i rzetelny kontakt mailowy jak i telefoniczny.', author: 'Krzysztof Filipek' },
+  { quote: 'Fachowa i rzetelna obsługa. Profesjonalne podejście oraz świetny kontakt!', author: 'Ania Kapuścińska' },
+  { quote: 'Fachowa i rzetelna obsługa. Bardzo profesjonalne podejście. Polecam.', author: 'Magdalena Wiśniewska' },
+  { quote: 'Fachowo, profesjonalnie i szybko. Polecam.', author: 'Aleksander Bednarczyk' },
+  { quote: 'Polecam z całego serca! Bardzo pomocna i kompetentna Pani!', author: 'Agnieszka Molska' },
+  { quote: 'Rzetelna informacja, praktyczne podejście, polecam 5+', author: 'Anna Lisman' },
 ];
 
 export const faq = [

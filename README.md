@@ -49,14 +49,25 @@ W ustawieniach repozytorium (Settings, Pages) źródłem musi być **GitHub Acti
 Przy własnej domenie ustaw zmienne `SITE_URL` (np. `https://example.pl`) i `SITE_BASE` (`/`)
 w kroku budowania albo zmień wartości domyślne w `astro.config.mjs`.
 
+## Co zostało sprawdzone (24 grudnia 2026 r.)
+
+- **Dane spółki**: nazwa, adres, KRS, NIP, REGON, sąd rejestrowy i kapitał zgadzają się z odpisem aktualnym
+  z Krajowego Rejestru Sądowego (KRS 0001177134, stan na 3 grudnia 2026 r.).
+- **Cennik**: ceny zgadzają się z grafiką „Cennik usług 2026”, którą firma opublikowała na Facebooku 3 stycznia 2026 r.
+  Późniejsze wpisy nie podają innych cen.
+- **Kroki współpracy**: powtarzają opis pracy z postów firmy (omówienie warunków, dokumenty, wniosek, rozliczenie).
+- **Opinie**: fragmenty dziewięciu publicznych rekomendacji z Facebooka, podpisane imieniem i nazwiskiem autora,
+  tak jak pokazuje je Facebook. Dziesiąta rekomendacja nie jest widoczna publicznie. Opinię usuwa się w `src/data/content.ts`.
+- **Liczby**: 6,2 tys. obserwujących i 10 rekomendacji (100% poleceń) według strony na Facebooku.
+
 ## Przed publikacją pod własną domeną
 
-1. Potwierdzić adres i NIP w `src/data/site.ts`.
-2. Potwierdzić cennik oraz kwoty i terminy programów (stan na grudzień 2026 r.).
-3. Uzyskać zgodę autorów opinii cytowanych z Facebooka.
-4. Usunąć atrybut `noindex` w `src/pages/index.astro`, żeby strona była widoczna w wyszukiwarkach.
+1. Zdecydować, do kogo strona mówi najpierw. Teraz są to firmy instalacyjne, a osoby prywatne mają
+   link na pierwszym ekranie i sekcję „Dla domu”. Na Facebooku firma pisze głównie do osób prywatnych.
+2. Aktualizować kwoty i terminy programów w `src/data/programs.ts` po każdej zmianie zasad (stan na grudzień 2026 r.).
+3. Usunąć atrybut `noindex` w `src/pages/index.astro`, żeby strona była widoczna w wyszukiwarkach.
 
 ## Źródła treści
 
-Strona firmy na Facebooku (posty, opinie, cennik 2026), wpis w Bazie Usług Rozwojowych PARP
-oraz komunikaty NFOŚiGW i WFOŚiGW o programach.
+Strona firmy na Facebooku (posty, opinie, cennik 2026), odpis z Krajowego Rejestru Sądowego,
+wpis w Bazie Usług Rozwojowych PARP oraz komunikaty NFOŚiGW i WFOŚiGW o programach.

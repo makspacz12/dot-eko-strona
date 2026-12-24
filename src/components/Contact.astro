@@ -36,8 +36,12 @@ import { pl } from '../lib/typo';
         </dd>
       </div>
       <div>
-        <dt>NIP</dt>
-        <dd>{company.nip}</dd>
+        <dt>Dane spółki</dt>
+        <dd>
+          KRS {company.krs}<br />
+          NIP {company.nip}<br />
+          REGON {company.regon}
+        </dd>
       </div>
     </dl>
   </div>
@@ -46,7 +50,7 @@ import { pl } from '../lib/typo';
 <footer>
   <div class="wrap">
     <p>{pl('Dot-Eko nie jest instytucją publiczną i nie przyznaje dotacji. Informacje o programach: stan na grudzień 2026 r.')}</p>
-    <p>© 2026 {company.legalName}</p>
+    <p>{pl(`© 2026 ${company.legalName} Rejestr: ${company.court}. Kapitał zakładowy ${company.capital}.`)}</p>
   </div>
 </footer>
 

@@ -8,6 +8,11 @@ export const company = {
   street: 'ul. Marszałka Piłsudskiego 18/2B',
   city: '27-200 Starachowice',
   nip: '6642158378',
+  // Confirmed in the current KRS extract (state as of 3 December 2026)
+  krs: '0001177134',
+  regon: '541923875',
+  court: 'Sąd Rejonowy w Kielcach, X Wydział Gospodarczy KRS',
+  capital: '5 000 zł',
 };
 
 export const contact = {
@@ -36,6 +41,8 @@ export const rulesNote = 'Kwoty i terminy podajemy według zasad z grudnia 2026 
 export const hero = {
   title: ['Ty montujesz.', 'My zajmujemy się dotacją Twojego klienta.'],
   lead: 'Dot-Eko to zewnętrzny dział dotacji dla firm, które instalują pompy ciepła, fotowoltaikę i magazyny energii. Przygotowujemy i rozliczamy wnioski Twoich klientów w całej Polsce.',
+  // Most of the company's Facebook posts speak to private applicants, so they get a way in on the first screen
+  privateLink: { before: 'Wniosek dla własnego domu albo gospodarstwa?', label: 'Zobacz ofertę dla osób prywatnych' },
   // The whole offer in three steps, shown right under the headline
   flow: [
     { icon: 'tools', title: 'Twoja firma', text: 'Sprzedaje i montuje instalację.' },
@@ -83,12 +90,18 @@ export const offer = [
   },
 ] as const;
 
+// The steps repeat the company's own description of its work in its Facebook posts:
+// discuss the terms, help complete the documents, fill in and file the application, settle the grant.
 export const steps = [
-  { title: 'Rozmowa', text: 'Opowiadasz, co montujesz i jak dziś obsługujesz dotacje. Ustalamy zakres współpracy.' },
-  { title: 'Wprowadzenie zespołu', text: 'Pokazujemy Twoim ludziom zasady programów i koszty kwalifikowane.' },
-  { title: 'Wnioski klientów', text: 'Przekazujesz nam klienta. Przygotowujemy i składamy jego wniosek o dotację.' },
-  { title: 'Rozliczenie', text: 'Po montażu przygotowujemy wniosek o płatność i pilnujemy wypłaty.' },
+  { title: 'Omawiamy warunki dotacji', text: 'Ustalamy program i poziom dofinansowania, z którego może skorzystać klient.' },
+  { title: 'Kompletujemy dokumenty', text: 'Doradzamy, jakie dokumenty są potrzebne do wniosku, i sprawdzamy je.' },
+  { title: 'Składamy wniosek', text: 'Wypełniamy wniosek o dofinansowanie, przygotowujemy komplet załączników i składamy go.' },
+  { title: 'Rozliczamy dotację', text: 'Po inwestycji przygotowujemy wniosek o płatność z listą wymaganych załączników.' },
 ];
+
+export const stepsLead = 'Tak prowadzimy każdy wniosek, czy trafia do nas przez Twoją firmę, czy bezpośrednio od wnioskodawcy.';
+export const stepsNote =
+  'Na każdym etapie odpowiadamy na pytania, a za usługę wystawiamy fakturę. Firma może zlecać pojedyncze wnioski według cennika albo stałą obsługę w abonamencie.';
 
 export const homeowners = {
   title: 'Jesteś właścicielem domu albo rolnikiem? Też pomagamy.',

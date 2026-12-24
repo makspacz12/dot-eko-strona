@@ -29,6 +29,10 @@ const handled = programs.filter((p) => p.id !== 'inne');
         Napisz do nas
       </a>
     </div>
+    <p class="private">
+      {pl(hero.privateLink.before)}{' '}
+      <a href="#dla-domu">{pl(hero.privateLink.label)}</a>
+    </p>
 
     <ol class="flow" aria-label="Jak to działa">
       {
@@ -101,6 +105,9 @@ const handled = programs.filter((p) => p.id !== 'inne');
   h1 span:first-child { color: var(--pen); }
   .lead { margin: 26px auto 0; max-width: 33em; color: #2c3b55; font-size: clamp(1.1rem, 1.6vw, 1.28rem); }
   .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 32px; }
+
+  .private { margin-top: 14px; font-size: 1rem; color: var(--ink-soft); }
+  .private a { display: inline-block; padding-block: 10px; color: var(--pen); font-weight: 600; text-underline-offset: 3px; }
 
   /* ---------- The offer in three steps ---------- */
   .flow {
