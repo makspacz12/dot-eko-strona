@@ -1,11 +1,11 @@
 ---
 // A deck of application sheets standing in 3D. The top sheet fills itself in (the four steps get
-// ticked with the mark from the logo), then the deck is riffle-shuffled the way a deck of cards is:
-// it opens into two halves that stand up at the sides, the sheets drop back into the middle from
-// the right and from the left, and the next programme lands on top.
-// The deck leans towards the pointer. Only transforms move, so nothing is repainted while it shuffles.
+// ticked with the mark from the logo), then the deck moves and the next programme is on top.
+// How it moves is one of the saved animations in src/lib/animations, chosen by `heroAnimation`.
+// The deck leans towards the pointer. Only transforms move, so nothing is repainted on the way.
 // Without JavaScript, or with reduced motion, the deck stands still with a completed sheet on top.
-import { steps } from '../data/site';
+import { heroAnimation, steps } from '../data/site';
+import { animations } from '../lib/animations';
 import { programs } from '../data/programs';
 import { pl } from '../lib/typo';
 
@@ -14,17 +14,19 @@ const sheets = programs
   .filter((p) => ['czyste-powietrze', 'moje-cieplo', 'magazyny-energii', 'mikroretencja'].includes(p.id))
   .map((p) => ({ name: p.name, investment: p.investment, figure: p.figure }));
 
-// The deck, top sheet first. Two blank forms sit between the programmes. With the riffle in
-// src/scripts/sheet.ts this order brings the four programmes to the top one after another.
-const deck = [sheets[0], null, sheets[3], sheets[1], null, sheets[2]];
+// All sheets, in the order the riffle needs: with two blank forms in between, it brings the four
+// programmes to the top one after another. `slot` is the place in the deck at the start.
+const riffled = [0, null, 3, 1, null, 2];
+const { blanks } = animations[heroAnimation];
+const deck = riffled.map((n, i) => ({ sheet: n === null ? undefined : sheets[n], n, slot: blanks ? i : (n ?? i) }));
 ---
 
-<div class="scene" data-sheet>
+<div class:list={['scene', { 'no-blanks': !blanks }]} data-sheet data-animation={heroAnimation}>
   <div class="stack" data-stack>
     {
-      deck.map((sheet, i) =>
+      deck.map(({ sheet, n, slot }) =>
         sheet ? (
-          <div class="card" data-card data-slot={i} aria-hidden={i > 0 ? 'true' : undefined}>
+          <div class="card" data-card data-n={n} data-slot={slot} aria-hidden={slot > 0 ? 'true' : undefined}>
             <div class="head">
               <span>Wniosek o dotację</span>
               <span class="status" data-status>
@@ -51,7 +53,7 @@ const deck = [sheets[0], null, sheets[3], sheets[1], null, sheets[2]];
             </ol>
           </div>
         ) : (
-          <div class="card blank" data-card data-slot={i} aria-hidden="true" />
+          <div class="card blank" data-card data-slot={slot} aria-hidden="true" />
         ),
       )
     }
@@ -107,6 +109,7 @@ const deck = [sheets[0], null, sheets[3], sheets[1], null, sheets[2]];
   .card[data-slot='3'] { transform: var(--s3); z-index: 3; }
   .card[data-slot='4'] { transform: var(--s4); z-index: 2; }
   .card[data-slot='5'] { transform: var(--s5); z-index: 1; }
+  .no-blanks .blank { display: none; }
   /* A blank form: the same sheet with nothing filled in yet */
   .blank {
     background:

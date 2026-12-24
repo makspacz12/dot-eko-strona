@@ -14,14 +14,23 @@ Podgląd: https://makspacz12.github.io/dot-eko-strona/
 - **GitHub Actions** buduje stronę i wdraża ją na GitHub Pages po każdym pushu do `main`.
 
 Cała strona waży około 175 KB razem z fontem i grafiką nieba. JavaScript to trzy krótkie skrypty:
-stos kart wniosku w 3D na pierwszym ekranie (kroki odhaczają się, potem talia jest tasowana), liczniki w pasku z liczbami oraz chowanie przycisku WhatsApp
+stos kart wniosku w 3D na pierwszym ekranie (kroki odhaczają się, potem na wierzch wchodzi następna karta), liczniki w pasku z liczbami oraz chowanie przycisku WhatsApp
 na pierwszym ekranie telefonu. Bez JavaScriptu strona pokazuje komplet treści.
 
 ## Płynność
 
 Nic na stronie nie animuje się bez przerwy na dużej powierzchni. Niebo jest nieruchomym obrazem,
 a talia kart wniosku rusza się wyłącznie przez `transform` i `opacity`, więc przeglądarka niczego nie przerysowuje.
-Geometria tasowania jest w `src/lib/riffle.ts`: karty nigdy przez siebie nie przenikają.
+
+## Animacje kart
+
+Zapisane są dwie, w `src/lib/animations`:
+
+- `karuzela`: gotowa karta wychodzi bokiem, okrąża talię i staje za pozostałymi,
+- `tasowanie`: talia dzieli się na dwie połowy i karty opadają na przemian.
+
+Na stronie działa ta, którą ustawia `heroAnimation` w `src/data/site.ts`. Drugą można obejrzeć bez zmian w kodzie,
+dopisując do adresu `?animacja=tasowanie` albo `?animacja=karuzela`. W obu karty nigdy przez siebie nie przenikają.
 Poprzednia wersja z płynącymi chmurami i rozmyciem pod menu wymagała około cztery razy więcej pracy
 przeglądarki przy przewijaniu. Karta zatrzymuje się, gdy nie widać jej na ekranie.
 

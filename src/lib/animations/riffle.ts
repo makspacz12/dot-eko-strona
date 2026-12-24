@@ -1,4 +1,4 @@
-// Geometry and timing of the riffle shuffle in the hero. Pure maths with no DOM, so it can be tested.
+// "tasowanie": a riffle shuffle.
 //
 // The deck is cut in two. The top half lifts off and stands up at the right, the bottom half stands
 // up at the left; every sheet turns around its outer edge, so the inner edges rise towards the viewer.
@@ -6,23 +6,9 @@
 // The path is physically possible: no sheet ever passes through another one. Browsers that sort the
 // sheets by real depth and browsers that go by z-index therefore draw exactly the same picture.
 
-export interface Slot {
-  x: number;
-  y: number;
-  z: number;
-  turn: number;
-}
+import type { DeckAnimation, Pose, Slot } from './types';
 
-/** Position of a sheet: its centre (px), the tilt around the vertical axis and the turn in the plane (degrees). */
-export interface Pose {
-  x: number;
-  y: number;
-  z: number;
-  tilt: number;
-  turn: number;
-}
-
-export const RIFFLE = {
+const RIFFLE = {
   /** The halves stand up (ms). */
   open: 300,
   /** The halves stand open before the first sheet drops (ms). */
@@ -53,16 +39,16 @@ const clamp = (value: number): number => Math.min(1, Math.max(0, value));
 const easeInOut = (u: number): number => (u < 0.5 ? 4 * u * u * u : 1 - (-2 * u + 2) ** 3 / 2);
 const easeOut = (u: number): number => 1 - (1 - u) ** 3;
 
-export const riffleDuration = (size: number): number => RIFFLE.open + RIFFLE.wait + (size - 1) * RIFFLE.gap + RIFFLE.fall;
+const riffleDuration = (size: number): number => RIFFLE.open + RIFFLE.wait + (size - 1) * RIFFLE.gap + RIFFLE.fall;
 
 /** The moment the drawing order changes: both halves stand apart and no sheet covers another. */
-export const riffleFlip = (): number => RIFFLE.open + RIFFLE.wait - 12;
+const riffleFlip = (): number => RIFFLE.open + RIFFLE.wait - 12;
 
 /** Place in the deck (0 is the top) a sheet lands on. */
-export const riffleLanding = (from: number): number => RIFFLE.landing.indexOf(from);
+const riffleLanding = (from: number): number => RIFFLE.landing.indexOf(from);
 
 /** Pose of the sheet that starts at place `from`, `t` ms into the shuffle. */
-export function rifflePose(from: number, t: number, width: number, slots: Slot[]): Pose {
+function rifflePose(from: number, t: number, width: number, slots: Slot[]): Pose {
   const size = slots.length;
   const to = riffleLanding(from);
   const right = from < RIFFLE.half;
@@ -100,3 +86,12 @@ export function rifflePose(from: number, t: number, width: number, slots: Slot[]
     turn: flat * (slot?.turn ?? 0),
   };
 }
+
+export const riffle: DeckAnimation = {
+  blanks: true,
+  turnsOver: false,
+  duration: riffleDuration,
+  order: () => RIFFLE.landing,
+  pose: rifflePose,
+  flip: riffleFlip,
+};

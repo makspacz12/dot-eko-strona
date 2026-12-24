@@ -1,3 +1,5 @@
+import type { AnimationName } from '../lib/animations';
+
 // Company details and the main texts of the page.
 // Edit here, the whole site picks the changes up on the next build.
 
@@ -37,6 +39,9 @@ export const nav = [
 
 /** State of the programme rules quoted on the page. Shown in the notes under amounts. */
 export const rulesNote = 'Kwoty i terminy podajemy według zasad z grudnia 2026 r.';
+
+/** Animation of the cards in the hero: 'karuzela' or 'tasowanie'. Both live in src/lib/animations. */
+export const heroAnimation: AnimationName = 'karuzela';
 
 export const hero = {
   title: ['Wnioski o dotacje.', 'Zdalnie, w całej Polsce.'],
