@@ -1,38 +1,37 @@
 ---
-import Icon from './Icon.astro';
 import { programs } from '../data/programs';
 import { rulesNote } from '../data/site';
 import { pl } from '../lib/typo';
 ---
 
-<section class="section programs" id="programy">
+<section class="section" id="programy">
   <div class="wrap">
     <div class="section-head">
       <h2>Programy, które obsługujemy</h2>
-      <p class="lead">{pl('Przewijaj dalej. Każda karta to jeden program: dla kogo jest, na co można dostać pieniądze i jakie są warunki.')}</p>
+      <p class="lead">{pl('Kliknij wiersz, żeby zobaczyć warunki programu i cenę naszej usługi.')}</p>
     </div>
 
-    <div class="stack">
+    <div class="table">
+      <div class="cols" aria-hidden="true">
+        <span>Inwestycja klienta</span>
+        <span>Program</span>
+        <span>Dotacja</span>
+        <span></span>
+      </div>
       {
-        programs.map((p, i) => (
-          <article class="card" data-tone={p.tone} style={`--i:${i}`} id={p.id}>
-            <div class="main">
-              <span class="chip">
-                <Icon name={p.icon} size={26} />
-              </span>
-              <h3>{p.name}</h3>
-              <p class="who">{pl(p.who)}</p>
-              <p class="what">{pl(p.what)}</p>
-            </div>
-            <div class="side">
-              <p class="figure">{pl(p.figure)}</p>
-              <p class="fnote">{pl(p.figureNote)}</p>
+        programs.map((p) => (
+          <details id={p.id}>
+            <summary>
+              <span class="inv">{pl(p.investment)}</span>
+              <span class="prog">{p.name}</span>
+              <span class="fig">{pl(p.figure)}</span>
+              <span class="pm" aria-hidden="true" />
+            </summary>
+            <div class="body">
+              <p>{pl(p.what)}</p>
               <ul>
                 {p.facts.map((fact) => (
-                  <li>
-                    <Icon name="check" size={18} />
-                    <span>{pl(fact)}</span>
-                  </li>
+                  <li>{pl(fact)}</li>
                 ))}
               </ul>
               <p class="service">
@@ -40,7 +39,7 @@ import { pl } from '../lib/typo';
                 {pl(p.service)}
               </p>
             </div>
-          </article>
+          </details>
         ))
       }
     </div>
@@ -49,45 +48,44 @@ import { pl } from '../lib/typo';
 </section>
 
 <style>
-  .programs { background: var(--paper); border-block: 1px solid var(--rule); }
-  .stack { display: grid; gap: 22px; }
-  .card {
+  .table { background: var(--paper); border: 1px solid var(--rule); border-radius: 20px; overflow: hidden; }
+  .cols,
+  summary {
     display: grid;
-    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
-    gap: clamp(24px, 5vw, 72px);
-    padding: clamp(24px, 3.4vw, 46px);
-    background: var(--tone);
-    color: var(--tone-ink);
-    border: 1px solid rgba(20, 34, 58, 0.14);
-    border-radius: 22px;
-    box-shadow: 0 -22px 44px -36px rgba(20, 34, 58, 0.55);
+    grid-template-columns: minmax(0, 5fr) minmax(0, 4fr) minmax(0, 2.4fr) 24px;
+    gap: 20px;
+    align-items: center;
+    padding-inline: clamp(18px, 2.6vw, 32px);
   }
-  .chip {
-    display: grid;
-    place-items: center;
-    width: 52px;
-    height: 52px;
-    border-radius: 14px;
-    background: color-mix(in srgb, var(--tone-accent) 16%, transparent);
-    color: var(--tone-accent);
-  }
-  h3 { margin-top: 22px; font-size: clamp(1.9rem, 3.2vw, 2.7rem); line-height: 1.06; letter-spacing: -0.02em; }
-  .who { margin-top: 10px; font-weight: 600; color: var(--tone-accent); }
-  .what { margin-top: 16px; color: var(--tone-soft); max-width: 30em; }
-  .figure { font: 600 clamp(2.4rem, 5vw, 4rem)/1 var(--serif); letter-spacing: -0.03em; }
-  .fnote { margin-top: 8px; color: var(--tone-soft); }
-  ul { display: grid; gap: 10px; margin-top: 24px; padding-top: 22px; border-top: 1px solid color-mix(in srgb, var(--tone-ink) 22%, transparent); }
-  li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; align-items: start; }
-  li :global(svg) { margin-top: 4px; color: var(--tone-accent); }
-  .service { margin-top: 22px; font-weight: 600; }
-  .service span { display: block; font-size: 0.82rem; font-weight: 500; color: var(--tone-soft); }
-  .note { margin-top: 26px; font-size: 0.92rem; color: var(--ink-soft); max-width: 52em; }
+  .cols { padding-block: 14px; font-size: 0.9rem; color: var(--ink-soft); background: #f6f8fb; border-bottom: 1px solid var(--rule); }
+  .cols span:nth-child(3) { text-align: right; }
+  details + details { border-top: 1px solid var(--rule); }
+  summary { list-style: none; cursor: pointer; padding-block: 22px; transition: background-color 0.15s; }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { background: #f6f8fb; }
+  .inv { font-size: 1.2rem; font-weight: 650; letter-spacing: -0.018em; }
+  .prog { color: var(--ink-soft); }
+  .fig { text-align: right; font-size: 1.2rem; font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; color: var(--pen); white-space: nowrap; }
+  .pm { position: relative; width: 22px; height: 22px; }
+  .pm::before,
+  .pm::after { content: ''; position: absolute; left: 3px; right: 3px; top: 50%; height: 2px; background: var(--ink); transition: transform 0.2s; }
+  .pm::after { transform: rotate(90deg); }
+  details[open] .pm::after { transform: rotate(0); }
 
-  /* On roomy screens each card sticks under the previous ones, so the programmes pile up like a stack of folders */
-  @media (min-width: 900px) and (min-height: 720px) {
-    .card { position: sticky; top: calc(92px + var(--i) * 14px); min-height: min(440px, calc(100vh - 220px)); }
-  }
-  @media (max-width: 899px) {
-    .card { grid-template-columns: minmax(0, 1fr); border-radius: 18px; }
+  .body { padding: 4px clamp(18px, 2.6vw, 32px) 30px; max-width: 46em; }
+  .body p { color: var(--ink-soft); }
+  .body ul { display: grid; gap: 10px; margin-top: 16px; }
+  .body li { position: relative; padding-left: 24px; }
+  .body li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 11px; height: 2px; background: var(--pen); }
+  .body .service { margin-top: 20px; color: var(--ink); font-weight: 650; }
+  .service span { display: block; font-size: 0.86rem; font-weight: 500; color: var(--ink-soft); }
+  .note { margin-top: 24px; font-size: 0.95rem; color: var(--ink-soft); max-width: 50em; }
+
+  @media (max-width: 760px) {
+    .cols { display: none; }
+    summary { grid-template-columns: minmax(0, 1fr) 24px; gap: 2px 16px; }
+    .prog { grid-column: 1; grid-row: 2; }
+    .fig { grid-column: 1; grid-row: 3; text-align: left; margin-top: 4px; white-space: normal; }
+    .pm { grid-column: 2; grid-row: 1 / span 3; }
   }
 </style>

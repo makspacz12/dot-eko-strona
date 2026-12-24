@@ -8,7 +8,7 @@ import { pl } from '../lib/typo';
   <div class="dusk" aria-hidden="true" style={`--clouds:url(${clouds.src})`}></div>
   <div class="wrap grid">
     <div>
-      <h2>{pl('Zadzwoń. Sprawdzimy, z jakiej dotacji możesz skorzystać.')}</h2>
+      <h2>{pl('Porozmawiajmy o dotacjach dla Twoich klientów.')}</h2>
       <a class="phone" href={`tel:${contact.tel}`}>{contact.phone}</a>
       <div>
         <a class="btn" href={contact.whatsapp} rel="noopener">Napisz na WhatsApp</a>
@@ -16,12 +16,12 @@ import { pl } from '../lib/typo';
     </div>
     <dl>
       <div>
-        <dt>Osoby prywatne</dt>
-        <dd><a href={`mailto:${contact.emailPrivate}`}>{contact.emailPrivate}</a></dd>
-      </div>
-      <div>
         <dt>Firmy</dt>
         <dd><a href={`mailto:${contact.emailBusiness}`}>{contact.emailBusiness}</a></dd>
+      </div>
+      <div>
+        <dt>Osoby prywatne</dt>
+        <dd><a href={`mailto:${contact.emailPrivate}`}>{contact.emailPrivate}</a></dd>
       </div>
       <div>
         <dt>Facebook</dt>
@@ -61,32 +61,33 @@ import { pl } from '../lib/typo';
       var(--clouds) 50% 100% / 1600px auto repeat-x,
       linear-gradient(180deg, #14223a 0%, #1b3157 55%, #2f4f86 100%);
     background-blend-mode: soft-light, normal;
-    opacity: 1;
   }
   .contact a { text-decoration: none; }
   .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
-  h2 { font-size: clamp(2.2rem, 4.4vw, 3.5rem); }
+  h2 { font-size: clamp(2rem, 4vw, 3.2rem); max-width: 12em; }
   .phone {
     display: inline-block;
     margin-top: 30px;
-    padding-bottom: 6px;
-    font: 500 clamp(2.7rem, 6.2vw, 4.9rem)/1 var(--serif);
-    letter-spacing: -0.02em;
+    padding-bottom: 8px;
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: -0.045em;
     white-space: nowrap;
-    border-bottom: 2px solid var(--dusty);
+    border-bottom: 3px solid var(--dusty);
     transition: color 0.15s;
   }
   .phone:hover { color: var(--dusty); }
   .btn { margin-top: 28px; border-color: #fff; color: #fff; }
   .btn:hover { background: #fff; color: var(--ink); }
   dl { border-top: 1px solid rgba(255, 255, 255, 0.35); }
-  dl div { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 16px; padding-block: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
-  dt { color: var(--dusty); font-size: 0.92rem; }
-  dd { overflow-wrap: anywhere; font-size: 0.98rem; }
+  dl div { display: grid; grid-template-columns: 7.4em minmax(0, 1fr); gap: 16px; padding-block: 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+  dt { color: var(--dusty); font-size: 0.95rem; }
+  dd { overflow-wrap: anywhere; font-size: 1rem; }
   dd a { border-bottom: 1px solid rgba(255, 255, 255, 0.45); }
   dd a:hover { border-bottom-color: #fff; }
 
-  footer { background: #14223a; color: #b9c6d6; font-size: 0.88rem; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+  footer { background: #14223a; color: #b9c6d6; font-size: 0.9rem; border-top: 1px solid rgba(255, 255, 255, 0.2); }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 40px; justify-content: space-between; padding-block: 24px; }
   footer p { max-width: 46em; }
 

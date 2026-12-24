@@ -1,87 +1,62 @@
 ---
-import { steps, ways } from '../data/site';
+import { steps } from '../data/site';
 import { pl } from '../lib/typo';
 ---
 
 <section class="section process" id="wspolpraca">
   <div class="wrap">
     <div class="section-head">
-      <h2>Trzy sposoby współpracy</h2>
-      <p class="lead">{pl('Możesz oddać nam wszystko albo złożyć wniosek sam, z naszym wsparciem.')}</p>
+      <h2>Jak wygląda współpraca</h2>
+      <p class="lead">{pl('Cztery kroki od pierwszej rozmowy do wypłaty dotacji dla Twojego klienta.')}</p>
     </div>
-
-    <div class="ways">
-      {
-        ways.map((way) => (
-          <article>
-            <h3>{way.title}</h3>
-            <p class="for">{pl(way.forWhom)}</p>
-            <p>{pl(way.text)}</p>
-            <p class="price">
-              {pl(way.price)}
-              {way.link && (
-                <>
-                  {'. '}
-                  <a href={way.link.href} rel="noopener">
-                    {way.link.label}
-                  </a>
-                </>
-              )}
-            </p>
-          </article>
-        ))
-      }
-    </div>
-
-    <ol class="steps" aria-label="Jak przebiega współpraca">
+    <ol>
       {
         steps.map((step) => (
           <li>
-            <h3>{step.title}</h3>
+            <h3>{pl(step.title)}</h3>
             <p>{pl(step.text)}</p>
           </li>
         ))
       }
     </ol>
-    <p class="note">
-      {pl('W programach, które zwracają koszty po fakcie, takich jak Mikroretencja czy Przydomowe Magazyny Energii, zaczynamy od sprawdzenia Twoich faktur i dokumentów.')}
-    </p>
   </div>
 </section>
 
 <style>
   .process { background: var(--paper); border-block: 1px solid var(--rule); }
-  .ways { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 1.5px solid var(--ink); }
-  .ways article { display: flex; flex-direction: column; gap: 12px; padding: 28px 30px 30px 0; }
-  .ways article + article { border-left: 1px solid var(--rule); padding-left: 30px; }
-  .ways p { color: var(--ink-soft); }
-  .ways .for { color: var(--ink); font-weight: 500; }
-  .ways .price { margin-top: auto; padding-top: 10px; font-weight: 600; color: var(--ink); }
-  .ways a { color: var(--pen); text-underline-offset: 3px; }
-
-  .steps {
+  ol {
     position: relative;
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    gap: 26px;
-    margin-top: clamp(48px, 6vw, 80px);
-    padding-top: 22px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 34px;
+    padding-top: 30px;
     counter-reset: step;
   }
-  /* Track and progress line above the five steps */
-  .steps::before,
-  .steps::after { content: ''; position: absolute; left: 0; top: 0; height: 3px; border-radius: 2px; }
-  .steps::before { right: 0; background: var(--dusty-light); }
-  .steps::after { width: 100%; background: var(--pen); transform-origin: left; }
-  .steps li { counter-increment: step; }
-  .steps li::before { content: counter(step); display: block; margin-bottom: 10px; font: 500 2.6rem/1 var(--serif); color: var(--pen); }
-  .steps h3 { font-size: 1.22rem; margin-bottom: 6px; }
-  .steps p { font-size: 0.95rem; line-height: 1.45; color: var(--ink-soft); }
-  .note { margin-top: 28px; font-size: 0.95rem; color: var(--ink-soft); max-width: 50em; }
+  /* Track and progress line above the steps */
+  ol::before,
+  ol::after { content: ''; position: absolute; left: 0; top: 0; height: 3px; border-radius: 2px; }
+  ol::before { right: 0; background: var(--dusty-light); }
+  ol::after { width: 100%; background: var(--pen); transform-origin: left; }
+  li { counter-increment: step; }
+  li::before {
+    content: counter(step);
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    margin-bottom: 18px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.1rem;
+  }
+  h3 { font-size: 1.35rem; margin-bottom: 8px; }
+  p { color: var(--ink-soft); }
 
-  /* The line draws itself as the steps scroll through the viewport, where the browser supports it */
+  /* The line draws itself as the steps scroll into view, where the browser supports it */
   @supports (animation-timeline: view()) {
-    .steps::after { animation: draw linear both; animation-timeline: view(); animation-range: entry 30% cover 55%; }
+    ol::after { animation: draw linear both; animation-timeline: view(); animation-range: entry 30% cover 50%; }
     @keyframes draw {
       from { transform: scaleX(0); }
       to { transform: scaleX(1); }
@@ -89,14 +64,9 @@ import { pl } from '../lib/typo';
   }
 
   @media (max-width: 1020px) {
-    .ways { grid-template-columns: minmax(0, 1fr); }
-    .ways article, .ways article + article { padding: 24px 0; border-left: 0; }
-    .ways article + article { border-top: 1px solid var(--rule); }
-    .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
-  @media (max-width: 720px) {
-    .steps { grid-template-columns: minmax(0, 1fr); gap: 18px; }
-    .steps li { display: grid; grid-template-columns: 44px minmax(0, 1fr); column-gap: 8px; }
-    .steps li::before { grid-row: span 2; margin: 0; font-size: 2.1rem; }
+  @media (max-width: 620px) {
+    ol { grid-template-columns: minmax(0, 1fr); gap: 26px; }
   }
 </style>

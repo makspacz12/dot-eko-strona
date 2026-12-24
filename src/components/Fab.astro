@@ -9,6 +9,18 @@ import { contact } from '../data/site';
   <span>WhatsApp</span>
 </a>
 
+<script>
+  // On phones the button stays out of the way until the visitor scrolls past the first screen
+  const fab = document.querySelector<HTMLElement>('.fab');
+  if (fab) {
+    const update = (): void => {
+      fab.classList.toggle('is-top', window.scrollY < 320);
+    };
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+  }
+</script>
+
 <style>
   .fab {
     position: fixed;
@@ -31,6 +43,10 @@ import { contact } from '../data/site';
   .fab:hover { background: #128a3d; }
   /* The label slides out on hover or keyboard focus, on screens wide enough for it */
   .fab span { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width 0.3s var(--ease), margin 0.3s var(--ease); }
+  @media (max-width: 720px) {
+    .fab { height: 52px; padding: 0 13px; transition: opacity 0.2s, transform 0.2s; }
+    .fab.is-top { opacity: 0; transform: translateY(12px); pointer-events: none; }
+  }
   @media (hover: hover) and (min-width: 721px) {
     .fab:hover span,
     .fab:focus-visible span { max-width: 6em; margin-left: 9px; }

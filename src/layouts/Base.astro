@@ -1,7 +1,5 @@
 ---
 import '../styles/global.css';
-import brygada from '../assets/fonts/brygada-1918-latin-wght-normal.woff2?url';
-import brygadaExt from '../assets/fonts/brygada-1918-latin-ext-wght-normal.woff2?url';
 import hanken from '../assets/fonts/hanken-grotesk-latin-wght-normal.woff2?url';
 import hankenExt from '../assets/fonts/hanken-grotesk-latin-ext-wght-normal.woff2?url';
 import clouds from '../assets/clouds.webp';
@@ -30,9 +28,7 @@ const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pl_PL" />
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
-    <!-- The four files every first paint needs; italics load on demand -->
-    <link rel="preload" as="font" type="font/woff2" href={brygada} crossorigin />
-    <link rel="preload" as="font" type="font/woff2" href={brygadaExt} crossorigin />
+    <!-- The two font files every first paint needs -->
     <link rel="preload" as="font" type="font/woff2" href={hanken} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={hankenExt} crossorigin />
     <!-- The sky texture is the largest element of the first screen -->

@@ -1,0 +1,42 @@
+---
+import Icon from './Icon.astro';
+import { offer } from '../data/site';
+import { pl } from '../lib/typo';
+---
+
+<section class="section" id="oferta">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Co dostaje Twoja firma</h2>
+      <p class="lead">{pl('Dział dotacji bez zatrudniania specjalisty. Ty skupiasz się na sprzedaży i montażu.')}</p>
+    </div>
+    <ul class="grid">
+      {
+        offer.map((item) => (
+          <li>
+            <span class="chip">
+              <Icon name={item.icon} size={26} />
+            </span>
+            <h3>{pl(item.title)}</h3>
+            <p>{pl(item.text)}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  li { padding: clamp(24px, 2.6vw, 34px); background: var(--paper); border: 1px solid var(--rule); border-radius: 20px; }
+  .chip { display: grid; place-items: center; width: 52px; height: 52px; border-radius: 14px; background: var(--dusty-light); color: var(--pen); }
+  h3 { margin-top: 22px; font-size: 1.35rem; }
+  p { margin-top: 10px; color: var(--ink-soft); max-width: 30em; }
+
+  @media (max-width: 1020px) {
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

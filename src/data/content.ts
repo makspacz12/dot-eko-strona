@@ -1,8 +1,24 @@
 // Price list, customer reviews and frequently asked questions.
 
+/** The two offers for companies, shown as large cards above the price list. */
+export const businessPlans = [
+  {
+    name: 'Abonament miesięczny',
+    price: '6000 zł',
+    unit: 'netto miesięcznie',
+    text: 'Stała obsługa dotacji dla Twoich klientów i bieżące wsparcie zespołu.',
+  },
+  {
+    name: 'Szkolenie Premium',
+    price: '4500 zł',
+    unit: 'netto',
+    text: 'Szkolenie z dotacji dla Twojego zespołu. Program układamy pod potrzeby firmy.',
+  },
+];
+
 export const priceGroups = [
   {
-    title: 'Wnioski dla osób prywatnych',
+    title: 'Pojedyncze wnioski',
     items: [
       { name: 'Czyste Powietrze, wniosek o dofinansowanie', price: '600 zł' },
       { name: 'Czyste Powietrze, wniosek o płatność', price: 'od 500 zł' },
@@ -13,54 +29,35 @@ export const priceGroups = [
       { name: 'Grant OZE', price: '1500 zł' },
     ],
   },
-  {
-    title: 'Dla firm instalacyjnych',
-    items: [
-      { name: 'Abonament miesięczny', price: '6000 zł' },
-      { name: 'Szkolenie Premium', price: '4500 zł' },
-    ],
-  },
-  {
-    title: 'Do samodzielnego wypełnienia',
-    items: [
-      { name: 'Wzór wniosku, Przydomowe Magazyny Energii', note: 'PDF, cena ze sklepu internetowego', price: '249 zł' },
-    ],
-  },
 ];
 
 // Short excerpts from public recommendations on the company's Facebook page.
 export const reviews = [
+  { quote: 'Mega fachowo, szybko i profesjonalnie! Polecamy! Współpraca to przyjemność.', author: 'Jarosław K.', date: 'grudzień 2021' },
   { quote: 'Wniosek o dofinansowanie przygotowany w ciągu 2 dni. Wszystkie kwestie wyjaśnione.', author: 'Kamil S.', date: 'sierpień 2024' },
   { quote: 'Profesjonalna pomoc na każdym kroku przy wypełnianym wniosku, super kontakt.', author: 'Marcin K.', date: 'marzec 2024' },
-  { quote: 'Dzięki jej doświadczeniu i profesjonalizmowi udało się osiągnąć cel.', author: 'Michał L.', date: 'czerwiec 2026' },
   { quote: 'Bardzo szybki i rzetelny kontakt mailowy jak i telefoniczny.', author: 'Krzysztof F.', date: 'wrzesień 2022' },
-  { quote: 'Fachowa i rzetelna obsługa. Profesjonalne podejście oraz świetny kontakt!', author: 'Ania K.', date: 'sierpień 2023' },
-  { quote: 'Rzetelna informacja, praktyczne podejście, polecam 5+', author: 'Anna L.', date: 'listopad 2019' },
 ];
 
 export const faq = [
   {
-    q: 'Czy muszę przyjeżdżać do Starachowic?',
-    a: 'Nie. Obsługujemy klientów z całej Polski. Wnioski składa się elektronicznie, a z nami kontaktujesz się telefonicznie, mailowo lub przez WhatsApp.',
+    q: 'Z jakimi firmami współpracujecie?',
+    a: 'Z firmami, które instalują pompy ciepła, fotowoltaikę i magazyny energii, w całej Polsce. Wnioski składa się elektronicznie, więc lokalizacja nie ma znaczenia. Wspieramy też gminy, które są operatorami programu Czyste Powietrze.',
   },
   {
-    q: 'Inwestycja jest już zrobiona. Czy mogę jeszcze dostać dotację?',
-    a: 'W kilku programach tak. Moje Ciepło obejmuje koszty od 1 stycznia 2021 r., Mikroretencja od 1 lipca 2024 r., a Przydomowe Magazyny Energii od 1 listopada 2025 r. Zadzwoń, sprawdzimy Twoje faktury.',
+    q: 'Ile kosztuje współpraca?',
+    a: 'Stała współpraca w abonamencie kosztuje 6000 zł netto miesięcznie. Pojedyncze wnioski rozliczamy według cennika, od 500 zł netto.',
   },
   {
-    q: 'Czy mogę złożyć wniosek samodzielnie?',
-    a: 'Tak. Możesz zamówić u nas gotowy wniosek z listą załączników i złożyć go sam. Dla magazynów energii mamy też wzór wypełnionego wniosku w PDF.',
+    q: 'Czy szkolenie dla zespołu można dofinansować?',
+    a: 'Mamy certyfikat ISO 9001:2015 w zakresie szkoleń, co pozwala publikować je w Bazie Usług Rozwojowych. Dzięki temu firmy mogą starać się o dofinansowanie szkolenia, nawet od 80 do 100%.',
   },
   {
-    q: 'Dostałem pismo o zwrocie dotacji. Co robić?',
-    a: 'Skontaktuj się z nami od razu. Pomagamy pisać odwołania i wyjaśniać nieprawidłowości, żeby wypłata nastąpiła zgodnie z umową. Od 18 grudnia 2026 r. osoby poszkodowane przez nieuczciwych wykonawców w programie Czyste Powietrze mogą też ubiegać się o specjalną pomoc, na przykład rozłożenie należności na raty albo jej umorzenie.',
-  },
-  {
-    q: 'Ile kosztuje przygotowanie wniosku?',
-    a: 'Wniosek o dofinansowanie w programie Czyste Powietrze kosztuje 600 zł netto, a wniosek w programie Moje Ciepło 500 zł netto. Pełny cennik znajdziesz wyżej.',
+    q: 'Czy pomagacie też osobom prywatnym?',
+    a: 'Tak. Właściciele domów i rolnicy mogą zlecić nam wniosek bezpośrednio. Kontakt dla osób prywatnych znajdziesz niżej.',
   },
   {
     q: 'Czy Dot-Eko przyznaje dotacje?',
-    a: 'Nie. Dotacje przyznają Narodowy Fundusz Ochrony Środowiska i Gospodarki Wodnej, fundusze wojewódzkie oraz ARiMR. My przygotowujemy dokumenty i prowadzimy Twoją sprawę.',
+    a: 'Nie. Dotacje przyznają Narodowy Fundusz Ochrony Środowiska i Gospodarki Wodnej, fundusze wojewódzkie oraz ARiMR. My przygotowujemy dokumenty i prowadzimy sprawę.',
   },
 ];

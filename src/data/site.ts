@@ -1,10 +1,9 @@
-// Company details and short facts used across the page.
+// Company details and the main texts of the page.
 // Edit here, the whole site picks the changes up on the next build.
 
 export const company = {
   name: 'Dot-Eko',
   legalName: 'Dot-Eko Sp. z o.o.',
-  tagline: 'Wnioski o eko dotacje',
   owner: 'Anna Angielska',
   street: 'ul. Marszałka Piłsudskiego 18/2B',
   city: '27-200 Starachowice',
@@ -15,100 +14,90 @@ export const contact = {
   phone: '664 664 999',
   tel: '+48664664999',
   whatsapp: 'https://wa.me/48664664999',
-  emailPrivate: 'wnioski.programczystepowietrze@gmail.com',
   emailBusiness: 'ekodotacja@gmail.com',
+  emailPrivate: 'wnioski.programczystepowietrze@gmail.com',
   facebook: 'https://www.facebook.com/Wnioski.Dotacje.Dofinansowania.Pozyczki.Eko.OZE',
   facebookReviews: 'https://www.facebook.com/Wnioski.Dotacje.Dofinansowania.Pozyczki.Eko.OZE/reviews',
   shopTemplate: 'https://www.naffy.io/swiety-mikolaj/przydomowe-magazyny-energii-wniosek',
 };
 
 export const nav = [
-  { href: '#programy', label: 'Programy' },
+  { href: '#oferta', label: 'Oferta' },
   { href: '#wspolpraca', label: 'Współpraca' },
+  { href: '#programy', label: 'Programy' },
   { href: '#cennik', label: 'Cennik' },
-  { href: '#firmy', label: 'Dla firm' },
-  { href: '#opinie', label: 'Opinie' },
+  { href: '#dla-domu', label: 'Dla domu' },
   { href: '#kontakt', label: 'Kontakt' },
 ];
 
 /** State of the programme rules quoted on the page. Shown in the notes under amounts. */
 export const rulesNote = 'Kwoty i terminy podajemy według zasad z grudnia 2026 r.';
 
+export const hero = {
+  title: ['Ty montujesz.', 'My zajmujemy się dotacją Twojego klienta.'],
+  lead: 'Dot-Eko to zewnętrzny dział dotacji dla firm, które instalują pompy ciepła, fotowoltaikę i magazyny energii. Przygotowujemy i rozliczamy wnioski Twoich klientów w całej Polsce.',
+  // The whole offer in three steps, shown right under the headline
+  flow: [
+    { icon: 'tools', title: 'Twoja firma', text: 'Sprzedaje i montuje instalację.' },
+    { icon: 'doc', title: 'Dot-Eko', text: 'Przygotowuje, składa i rozlicza wniosek.' },
+    { icon: 'coins', title: 'Twój klient', text: 'Dostaje dotację na konto.' },
+  ],
+} as const;
+
 export const stats = [
-  { value: 7, suffix: ' lat', label: 'doświadczenia w dotacjach i odnawialnych źródłach energii' },
-  { value: 100, suffix: '%', label: 'poleceń w 10 opiniach klientów na Facebooku' },
-  { value: 6.2, suffix: ' tys.', decimals: 1, label: 'osób obserwuje naszą stronę na Facebooku' },
+  { value: 7, suffix: ' lat', label: 'doświadczenia w dotacjach i OZE' },
+  { value: 100, suffix: '%', label: 'poleceń w 10 opiniach na Facebooku' },
+  { value: 6.2, suffix: ' tys.', decimals: 1, label: 'obserwujących na Facebooku' },
 ];
 
-export const services = [
+export const offer = [
   {
-    title: 'Wniosek o dofinansowanie',
-    text: 'Sprawdzamy, w którym programie się kwalifikujesz. Kompletujemy dokumenty i przygotowujemy wniosek zgodnie z aktualnym regulaminem naboru.',
+    icon: 'doc',
+    title: 'Wnioski o dofinansowanie',
+    text: 'Sprawdzamy, czy klient się kwalifikuje, kompletujemy dokumenty i składamy wniosek elektronicznie.',
   },
   {
+    icon: 'coins',
     title: 'Rozliczenie dotacji',
-    text: 'Przygotowujemy wniosek o płatność z listą wymaganych załączników. Pilnujemy, żeby faktury były wystawione poprawnie, i odpowiadamy na wezwania funduszu aż do wypłaty.',
+    text: 'Przygotowujemy wniosek o płatność z listą załączników i pilnujemy sprawy aż do wypłaty.',
   },
   {
+    icon: 'home',
+    title: 'Audyt energetyczny',
+    text: 'Wniosek i audyt w jednym miejscu. Pomagamy też w świadectwie charakterystyki energetycznej.',
+  },
+  {
+    icon: 'chart',
+    title: 'Wsparcie sprzedaży',
+    text: 'Podpowiadamy, które koszty inwestycji są kwalifikowane, żeby handlowiec pewnie rozmawiał z klientem o dotacji.',
+  },
+  {
+    icon: 'award',
+    title: 'Szkolenia dla zespołu',
+    text: 'Mamy certyfikat ISO 9001:2015 w zakresie szkoleń. Szkolenia mogą trafić do Bazy Usług Rozwojowych, a firma może starać się o ich dofinansowanie, nawet od 80 do 100%.',
+  },
+  {
+    icon: 'team',
     title: 'Pisma i odwołania',
-    text: 'Dostałeś pismo z funduszu o zwrocie dotacji z programu Czyste Powietrze? Pomagamy pisać odwołania, wyjaśniać i prostować nieprawidłowości.',
+    text: 'Gdy fundusz wzywa do wyjaśnień albo żąda zwrotu dotacji, pomagamy pisać odpowiedzi i odwołania.',
   },
-  {
-    title: 'Audyt i świadectwo energetyczne',
-    text: 'Pomagamy w wykonaniu audytu energetycznego i świadectwa charakterystyki energetycznej. Jeśli szukasz audytora albo rzetelnego wykonawcy, też możesz do nas zadzwonić.',
-  },
-];
-
-export const compare = {
-  alone: [
-    'Sam czytasz regulamin naboru i śledzisz jego zmiany.',
-    'Sam ustalasz, które koszty są kwalifikowane.',
-    'Sam kompletujesz załączniki i wypełniasz formularz w systemie GWD.',
-    'Sam odpowiadasz na wezwania funduszu.',
-  ],
-  withUs: [
-    'Sprawdzamy, czy i w którym programie się kwalifikujesz.',
-    'Dostajesz gotową listę potrzebnych dokumentów.',
-    'Przygotowujemy wniosek i składamy go elektronicznie.',
-    'Pilnujemy sprawy i odpowiadamy funduszowi aż do wypłaty.',
-  ],
-};
-
-export const ways = [
-  {
-    title: 'Pełna obsługa',
-    forWhom: 'Dla osób, które chcą mieć formalności z głowy.',
-    text: 'Przygotowujemy wniosek i składamy go elektronicznie w Twoim imieniu. Pilnujemy sprawy i odpowiadamy na wezwania funduszu aż do wypłaty.',
-    price: 'Od 500 zł netto za wniosek',
-  },
-  {
-    title: 'Gotowy wniosek',
-    forWhom: 'Dla osób, które chcą trzymać rękę na pulsie.',
-    text: 'Dostajesz wypełniony formularz z listą załączników i składasz go samodzielnie. Nie musisz dawać pełnomocnictwa, a po drodze masz nasze wsparcie.',
-    price: 'Wycena po rozmowie',
-  },
-  {
-    title: 'Wzór wniosku w PDF',
-    forWhom: 'Dla osób, które wypełniają wniosek same.',
-    text: 'Przykładowy wniosek o dotację na przydomowy magazyn energii z uzupełnionymi polami. Porównujesz z nim własne wpisy w systemie GWD.',
-    price: '249 zł',
-    link: { href: contact.shopTemplate, label: 'Kup wzór wniosku' },
-  },
-];
+] as const;
 
 export const steps = [
-  { title: 'Rozmowa', text: 'Dzwonisz lub piszesz. Sprawdzamy, który program pasuje do Twojej inwestycji i czy spełniasz warunki.' },
-  { title: 'Dokumenty', text: 'Dostajesz listę potrzebnych dokumentów. Resztę kompletujemy razem.' },
-  { title: 'Wniosek', text: 'Przygotowujemy wniosek o dofinansowanie. Składamy go za Ciebie albo przekazujemy Tobie do złożenia.' },
-  { title: 'Realizacja', text: 'W trakcie prac pilnujemy, żeby faktury i protokoły spełniały wymagania programu.' },
-  { title: 'Wypłata', text: 'Przygotowujemy wniosek o płatność i odpowiadamy na pytania funduszu, aż pieniądze trafią na Twoje konto.' },
+  { title: 'Rozmowa', text: 'Opowiadasz, co montujesz i jak dziś obsługujesz dotacje. Ustalamy zakres współpracy.' },
+  { title: 'Wprowadzenie zespołu', text: 'Pokazujemy Twoim ludziom zasady programów i koszty kwalifikowane.' },
+  { title: 'Wnioski klientów', text: 'Przekazujesz nam klienta. Przygotowujemy i składamy jego wniosek o dotację.' },
+  { title: 'Rozliczenie', text: 'Po montażu przygotowujemy wniosek o płatność i pilnujemy wypłaty.' },
 ];
 
-export const business = {
+export const homeowners = {
+  title: 'Jesteś właścicielem domu albo rolnikiem? Też pomagamy.',
+  text: 'Przygotujemy, złożymy i rozliczymy Twój wniosek o dotację. Szukasz audytora albo rzetelnego wykonawcy? W tym też pomożemy.',
   points: [
-    'Wprowadzamy Twój zespół w zasady programów.',
-    'Wspieramy sprzedaż: podpowiadamy, które koszty inwestycji są kwalifikowane.',
-    'Przygotowujemy i rozliczamy wnioski Twoich klientów.',
-    'Stała współpraca w abonamencie: 6000 zł netto miesięcznie.',
+    'Pełna obsługa wniosku: od 500 zł netto',
+    'Gotowy wniosek z listą załączników do samodzielnego złożenia',
+    'Wniosek i audyt energetyczny w jednym miejscu',
+    'Pomoc przy pismach z funduszu i odwołaniach',
+    'Wzór wniosku na magazyn energii w PDF: 249 zł',
   ],
 };
