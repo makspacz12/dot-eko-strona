@@ -2,7 +2,6 @@
 // Generated from the same data files as the page, so the two never drift apart.
 import type { APIRoute } from 'astro';
 import { company, contact, offer, owner, rulesNote, steps } from '../data/site';
-import { regions } from '../data/map';
 import { programs } from '../data/programs';
 import { businessPlans, faq, priceGroups } from '../data/content';
 import { siteUrl } from '../lib/urls';
@@ -53,8 +52,6 @@ export const GET: APIRoute = ({ site }) => {
     '## Obszar działania',
     '',
     'Cała Polska, zdalnie: przez telefon, mail i WhatsApp. Wnioski składa się elektronicznie.',
-    '',
-    `Województwa: ${regions.map((r) => r.name).join(', ')}.`,
     '',
     '## Częste pytania',
     '',

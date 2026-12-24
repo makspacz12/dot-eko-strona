@@ -1,0 +1,111 @@
+---
+// One application sheet that fills itself in: the four steps of the work get ticked one after another,
+// then the sheet starts again with the next programme. The tick is the mark from the logo.
+// Without JavaScript, or with reduced motion, the sheet is simply shown completed.
+import { steps } from '../data/site';
+import { programs } from '../data/programs';
+import { pl } from '../lib/typo';
+
+// Programmes with an open call and a named subsidy; the sheet cycles through them
+const sheets = programs
+  .filter((p) => ['czyste-powietrze', 'moje-cieplo', 'magazyny-energii', 'mikroretencja'].includes(p.id))
+  .map((p) => ({ name: p.name, investment: p.investment, figure: p.figure }));
+const first = sheets[0];
+---
+
+{
+  first && (
+    <div class="sheet" data-sheet data-sheets={JSON.stringify(sheets)}>
+      <div class="in">
+      <div class="head">
+        <span>Wniosek o dotację</span>
+        <span class="status" data-status>
+          gotowe
+        </span>
+      </div>
+      <div class="what" data-what>
+        <p class="name" data-name>
+          {first.name}
+        </p>
+        <p class="line">
+          <span data-investment>{first.investment}</span>
+          <b>
+            dotacja <span data-figure>{first.figure}</span>
+          </b>
+        </p>
+      </div>
+      <ol>
+        {steps.map((step) => (
+          <li>
+            <svg viewBox="0 0 34 34" aria-hidden="true">
+              <rect x="2" y="2" width="30" height="30" rx="6" />
+              <path d="M8.5 17.8c2.6 2.1 4.2 4.1 5.7 6.9 3.4-7.5 7.1-12.3 12.6-17" pathLength="1" />
+            </svg>
+            <span>{pl(step.title)}</span>
+          </li>
+        ))}
+      </ol>
+      </div>
+    </div>
+  )
+}
+<script is:inline>
+  // Runs before the first paint, so a visitor with JavaScript never sees the completed sheet flash
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelector('[data-sheet]')?.classList.add('live');
+</script>
+<script>
+  import '../scripts/sheet';
+</script>
+
+<style>
+  .sheet {
+    width: 100%;
+    max-width: 440px;
+    margin-inline: auto;
+    padding: clamp(22px, 2.6vw, 30px);
+    background: var(--paper);
+    border: 1px solid rgba(20, 34, 58, 0.1);
+    border-radius: 22px;
+    box-shadow: 0 30px 60px -40px rgba(20, 34, 58, 0.55);
+  }
+  /* The moving parts sit on a layer of their own, so a tick repaints a few pixels of flat white
+     instead of the card with its large soft shadow */
+  .in { background: var(--paper); contain: content; will-change: transform; }
+  .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.95rem; color: var(--ink-soft); }
+  .status {
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: var(--pen);
+    color: #fff;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  .live .status:not(.done) { background: var(--dusty-light); color: var(--ink); }
+
+  .what { margin-top: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); transition: opacity 0.25s; }
+  .what.swap { opacity: 0; }
+  /* Room for two lines, so a longer programme name never moves the rest of the page */
+  .name { display: flex; align-items: end; min-height: 2.3em; font-size: 1.55rem; font-weight: 650; line-height: 1.15; letter-spacing: -0.025em; }
+  /* Investment and subsidy always on two lines, so every programme takes the same room */
+  .line { display: grid; gap: 2px; margin-top: 8px; color: var(--ink-soft); font-size: 1rem; }
+  .line > span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .line b { color: var(--pen); font-size: 1.15rem; font-weight: 700; white-space: nowrap; }
+  @media (max-width: 350px) {
+    /* Narrow phones: the investment may take two lines; the room for them is always reserved */
+    .line > span { white-space: normal; min-height: 3em; }
+  }
+
+  ol { display: grid; gap: 14px; margin-top: 20px; }
+  li { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: center; gap: 14px; font-size: 1.08rem; font-weight: 500; }
+  svg { width: 28px; height: 28px; }
+  rect { fill: #fff; stroke: var(--ink); stroke-width: 2; }
+  path { fill: none; stroke: var(--pen); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+  /* While the sheet is being filled in, a step is grey and unticked until its turn comes */
+  .live li { color: var(--ink-soft); transition: color 0.3s; }
+  /* Hidden as well as undrawn: a round line cap would otherwise leave a dot in the empty box */
+  .live li path { stroke-dashoffset: 1; opacity: 0; }
+  .live li.on { color: var(--ink); }
+  .live li.on path { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 0.45s var(--ease); }
+</style>

@@ -1,7 +1,7 @@
 ---
 import clouds from '../assets/clouds.webp';
 import Icon from './Icon.astro';
-import PolandMap from './PolandMap.astro';
+import HeroCard from './HeroCard.astro';
 import { contact, hero } from '../data/site';
 import { pl } from '../lib/typo';
 ---
@@ -30,7 +30,7 @@ import { pl } from '../lib/typo';
           <a href="#dla-domu">{pl(hero.privateLink.label)}</a>
         </p>
       </div>
-      <PolandMap />
+      <HeroCard />
     </div>
   </div>
 </section>
@@ -58,7 +58,7 @@ import { pl } from '../lib/typo';
   .sky::before { top: 10px; height: 380px; background-size: auto 100%; background-position: 220px 0; opacity: 0.7; }
   .sky::after { top: 250px; height: 560px; background-size: auto 100%; background-position: -340px 0; opacity: 0.85; }
 
-  /* ---------- Headline and map ---------- */
+  /* ---------- Headline and the application sheet ---------- */
   .top {
     display: grid;
     grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
