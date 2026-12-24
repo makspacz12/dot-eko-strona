@@ -1,7 +1,9 @@
 ---
-// One application sheet that fills itself in: the four steps of the work get ticked one after another,
-// then the sheet starts again with the next programme. The tick is the mark from the logo.
-// Without JavaScript, or with reduced motion, the sheet is simply shown completed.
+// A stack of application sheets standing in 3D. The top sheet fills itself in (the four steps get
+// ticked with the mark from the logo), then turns over to show "done" on its back and turns again
+// as the next programme. The stack leans towards the pointer. Only transforms move, so the browser
+// never has to repaint the sheet while it turns.
+// Without JavaScript, or with reduced motion, the stack stands still with a completed sheet on top.
 import { steps } from '../data/site';
 import { programs } from '../data/programs';
 import { pl } from '../lib/typo';
@@ -15,36 +17,56 @@ const first = sheets[0];
 
 {
   first && (
-    <div class="sheet" data-sheet data-sheets={JSON.stringify(sheets)}>
-      <div class="in">
-      <div class="head">
-        <span>Wniosek o dotację</span>
-        <span class="status" data-status>
-          gotowe
-        </span>
-      </div>
-      <div class="what" data-what>
-        <p class="name" data-name>
-          {first.name}
-        </p>
-        <p class="line">
-          <span data-investment>{first.investment}</span>
-          <b>
-            dotacja <span data-figure>{first.figure}</span>
-          </b>
-        </p>
-      </div>
-      <ol>
-        {steps.map((step) => (
-          <li>
-            <svg viewBox="0 0 34 34" aria-hidden="true">
-              <rect x="2" y="2" width="30" height="30" rx="6" />
-              <path d="M8.5 17.8c2.6 2.1 4.2 4.1 5.7 6.9 3.4-7.5 7.1-12.3 12.6-17" pathLength="1" />
-            </svg>
-            <span>{pl(step.title)}</span>
-          </li>
-        ))}
-      </ol>
+    <div class="scene" data-sheet data-sheets={JSON.stringify(sheets)}>
+      <div class="sway">
+        <div class="stack" data-stack>
+          <div class="ghost g2" aria-hidden="true" />
+          <div class="ghost g1" aria-hidden="true" />
+          <div class="card" data-card>
+            <div class="face sheet">
+              <div class="in">
+                <div class="head">
+                  <span>Wniosek o dotację</span>
+                  <span class="status" data-status>
+                    gotowe
+                  </span>
+                </div>
+                <div class="what">
+                  <p class="name" data-name>
+                    {first.name}
+                  </p>
+                  <p class="line">
+                    <span data-investment>{first.investment}</span>
+                    <b>
+                      dotacja <span data-figure>{first.figure}</span>
+                    </b>
+                  </p>
+                </div>
+                <ol>
+                  {steps.map((step) => (
+                    <li>
+                      <svg viewBox="0 0 34 34" aria-hidden="true">
+                        <rect x="2" y="2" width="30" height="30" rx="6" />
+                        <path d="M8.5 17.8c2.6 2.1 4.2 4.1 5.7 6.9 3.4-7.5 7.1-12.3 12.6-17" pathLength="1" />
+                      </svg>
+                      <span>{pl(step.title)}</span>
+                    </li>
+                  ))}
+                </ol>
+              </div>
+            </div>
+            <div class="face rear" aria-hidden="true">
+              <svg viewBox="0 0 34 34">
+                <rect x="2" y="2" width="30" height="30" rx="7" />
+                <path d="M8.5 17.8c2.6 2.1 4.2 4.1 5.7 6.9 3.4-7.5 7.1-12.3 12.6-17" pathLength="1" />
+              </svg>
+              <strong>Dotacja rozliczona</strong>
+              <span>
+                Następny wniosek: <b data-next>{sheets[1]?.name ?? first.name}</b>
+              </span>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   )
@@ -58,19 +80,63 @@ const first = sheets[0];
 </script>
 
 <style>
+  /* ---------- The 3D scene ---------- */
+  .scene { width: 100%; max-width: 470px; margin-inline: auto; padding: 8px 24px 40px; perspective: 1150px; }
+  .sway,
+  .card { transform-style: preserve-3d; }
+  /* A slow sway keeps the stack alive on touch screens, where there is no pointer to lean towards.
+     With a mouse the stack follows the pointer instead and rests when the pointer rests. */
+  @media (hover: none) {
+    .sway { animation: sway 9s ease-in-out infinite alternate; }
+    .paused .sway { animation-play-state: paused; }
+  }
+  @keyframes sway {
+    from { transform: rotateY(-3deg) rotateX(1deg); }
+    to { transform: rotateY(4deg) rotateX(-1.5deg); }
+  }
+  /* Resting pose; the script nudges the two angles towards the pointer */
+  .stack {
+    --rx: 7deg;
+    --ry: -15deg;
+    position: relative;
+    /* The stack is one flat picture with its own perspective inside. Each sheet is drawn in turn,
+       so the turning sheet can never cut through the blank sheets behind it. */
+    perspective: 1000px;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transition: transform 0.35s ease-out;
+    will-change: transform;
+  }
+  /* Blank sheets waiting underneath */
+  .ghost {
+    position: absolute;
+    inset: 0;
+    border: 1px solid rgba(20, 34, 58, 0.12);
+    border-radius: 22px;
+    background:
+      linear-gradient(var(--dusty-light), var(--dusty-light)) 28px 30px / 42% 12px no-repeat,
+      linear-gradient(var(--rule), var(--rule)) 28px 62px / 70% 9px no-repeat,
+      linear-gradient(var(--rule), var(--rule)) 28px 84px / 52% 9px no-repeat,
+      var(--paper);
+    box-shadow: 0 24px 50px -36px rgba(20, 34, 58, 0.5);
+  }
+  .g1 { transform: translate3d(26px, 20px, -70px) rotateZ(3deg); }
+  .g2 { transform: translate3d(-22px, 38px, -140px) rotateZ(-4deg); }
+
+  /* The top sheet turns around its vertical axis: --turn 0 is the front, 1 the back, 2 the front again */
+  .card { --turn: 0; position: relative; transform: rotateY(calc(var(--turn) * -180deg)); transition: transform 0.85s cubic-bezier(0.6, 0.05, 0.25, 1); will-change: transform; }
+  .card.snap { transition: none; }
+  .face { -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 22px; }
+
+  /* ---------- Front: the application sheet ---------- */
   .sheet {
-    width: 100%;
-    max-width: 440px;
-    margin-inline: auto;
     padding: clamp(22px, 2.6vw, 30px);
     background: var(--paper);
     border: 1px solid rgba(20, 34, 58, 0.1);
-    border-radius: 22px;
-    box-shadow: 0 30px 60px -40px rgba(20, 34, 58, 0.55);
+    box-shadow: 0 34px 60px -38px rgba(20, 34, 58, 0.6);
   }
   /* The moving parts sit on a layer of their own, so a tick repaints a few pixels of flat white
      instead of the card with its large soft shadow */
-  .in { background: var(--paper); contain: content; will-change: transform; }
+  .in { background: var(--paper); contain: content; }
   .head { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 0.95rem; color: var(--ink-soft); }
   .status {
     padding: 5px 12px;
@@ -83,8 +149,7 @@ const first = sheets[0];
   }
   .live .status:not(.done) { background: var(--dusty-light); color: var(--ink); }
 
-  .what { margin-top: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); transition: opacity 0.25s; }
-  .what.swap { opacity: 0; }
+  .what { margin-top: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--rule); }
   /* Room for two lines, so a longer programme name never moves the rest of the page */
   .name { display: flex; align-items: end; min-height: 2.3em; font-size: 1.55rem; font-weight: 650; line-height: 1.15; letter-spacing: -0.025em; }
   /* Investment and subsidy always on two lines, so every programme takes the same room */
@@ -98,9 +163,10 @@ const first = sheets[0];
 
   ol { display: grid; gap: 14px; margin-top: 20px; }
   li { display: grid; grid-template-columns: 28px minmax(0, 1fr); align-items: center; gap: 14px; font-size: 1.08rem; font-weight: 500; }
-  svg { width: 28px; height: 28px; }
-  rect { fill: #fff; stroke: var(--ink); stroke-width: 2; }
-  path { fill: none; stroke: var(--pen); stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  li svg { width: 28px; height: 28px; }
+  li rect { fill: #fff; stroke: var(--ink); stroke-width: 2; }
+  path { fill: none; stroke: var(--pen); stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 0; }
+  li path { stroke-width: 3.4; }
 
   /* While the sheet is being filled in, a step is grey and unticked until its turn comes */
   .live li { color: var(--ink-soft); transition: color 0.3s; }
@@ -108,4 +174,34 @@ const first = sheets[0];
   .live li path { stroke-dashoffset: 1; opacity: 0; }
   .live li.on { color: var(--ink); }
   .live li.on path { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 0.45s var(--ease); }
+
+  /* ---------- Back: the sheet is done ---------- */
+  .rear {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 10px;
+    padding: 24px;
+    transform: rotateY(180deg);
+    background: var(--ink);
+    color: #c5d2e3;
+    text-align: center;
+    box-shadow: 0 34px 60px -38px rgba(20, 34, 58, 0.6);
+  }
+  .rear svg { width: 112px; height: 112px; margin-bottom: 10px; }
+  .rear rect { fill: #fff; stroke: none; }
+  .rear path { stroke-width: 3.6; stroke-dashoffset: 1; opacity: 0; }
+  .rear.drawn path { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 0.55s var(--ease); }
+  .rear strong { color: #fff; font-size: 1.6rem; font-weight: 650; letter-spacing: -0.025em; }
+  .rear b { color: #fff; font-weight: 600; }
+
+  @media (max-width: 520px) {
+    /* Less lean on phones, so the text on the sheet stays easy to read */
+    .scene { padding-inline: 14px; }
+    .stack { --rx: 5deg; --ry: -10deg; }
+    .g1 { transform: translate3d(16px, 16px, -60px) rotateZ(3deg); }
+    .g2 { transform: translate3d(-12px, 30px, -120px) rotateZ(-4deg); }
+  }
 </style>
