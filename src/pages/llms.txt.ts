@@ -10,7 +10,7 @@ export const GET: APIRoute = ({ site }) => {
   const lines: string[] = [
     `# ${company.name}`,
     '',
-    `> ${company.legalName} ze Starachowic przygotowuje, składa i rozlicza wnioski o dotacje na ekologiczne inwestycje: wymianę pieca i ocieplenie domu, pompy ciepła, magazyny energii, zbiorniki na deszczówkę i fotowoltaikę w gospodarstwach rolnych. Obsługuje firmy instalacyjne (jako zewnętrzny dział dotacji) oraz właścicieli domów i rolników. Pracuje zdalnie dla klientów z całej Polski.`,
+    `> ${company.legalName} przygotowuje, składa i rozlicza wnioski o dotacje na ekologiczne inwestycje: wymianę pieca i ocieplenie domu, pompy ciepła, magazyny energii, zbiorniki na deszczówkę i fotowoltaikę w gospodarstwach rolnych. Obsługuje firmy instalacyjne (jako zewnętrzny dział dotacji) oraz właścicieli domów i rolników. Pracuje zdalnie dla klientów z całej Polski.`,
     '',
     `Firmę prowadzi ${company.owner}. ${company.name} nie jest instytucją publiczną i nie przyznaje dotacji. ${rulesNote}`,
     '',

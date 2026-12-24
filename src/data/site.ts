@@ -121,7 +121,7 @@ export const homeowners = {
  */
 export const owner = {
   title: 'Nazywam się Anna Angielska',
-  role: 'Prowadzę Dot-Eko w Starachowicach',
+  role: 'Prowadzę Dot-Eko',
   paragraphs: [
     'Od 2019 roku zajmuję się jednym: dotacjami na ekologiczne inwestycje. Pomagam klientom indywidualnym i firmom wykonawczym z całej Polski.',
     'Nie musisz znać się na dotacjach. Omówię z Tobą warunki, przygotuję wniosek i rozliczę dotację.',
@@ -130,17 +130,16 @@ export const owner = {
   facebookLabel: 'Zobacz moją stronę na Facebooku',
 };
 
-/** Page title and description for search engines. Local names first, the whole country second. */
+/** Page title and description for search engines. The whole country first; the home town is only mentioned in the contact details. */
 export const seo = {
-  title: 'Dot-Eko Starachowice. Wnioski o dotacje dla firm i właścicieli domów',
+  title: 'Dot-Eko. Wnioski o dotacje dla firm i właścicieli domów w całej Polsce',
   description:
-    'Dot-Eko ze Starachowic przygotowuje i rozlicza wnioski o dotacje: Czyste Powietrze, Moje Ciepło, magazyny energii. Dla firm i właścicieli domów w całej Polsce.',
+    'Dot-Eko przygotowuje i rozlicza wnioski o dotacje: Czyste Powietrze, Moje Ciepło, magazyny energii. Zdalnie, dla firm i właścicieli domów w całej Polsce.',
 };
 
-/** Where the company works. Only geography and facts the company states itself (remote work, clients from all of Poland). */
+/** Where the company works: one row in the contact list, plus structured data and llms.txt. */
 export const area = {
-  title: 'Siedziba w Starachowicach, klienci z całej Polski',
-  text: 'Pracujemy zdalnie: przez telefon, mail i WhatsApp. Wnioski składa się elektronicznie, więc pomagamy klientom z każdego województwa. Siedzibę mamy w Starachowicach, w województwie świętokrzyskim, blisko granicy z mazowieckim.',
+  text: 'Zdalnie w całej Polsce, w każdym województwie. Z siedziby najbliżej mamy do miejscowości: Ostrowiec Świętokrzyski, Skarżysko-Kamienna, Wąchock, Iłża, Kielce i Radom (świętokrzyskie i mazowieckie).',
   places: [
     'Starachowice',
     'Ostrowiec Świętokrzyski',
@@ -153,6 +152,5 @@ export const area = {
     'województwo mazowieckie',
     'cała Polska',
   ],
-  fundsNote:
-    'Wnioski w programie Czyste Powietrze trafiają do wojewódzkiego funduszu ochrony środowiska, na przykład w Kielcach albo w Warszawie. Obsługujemy wnioski do wszystkich funduszy wojewódzkich.',
+  fundsNote: 'Obsługujemy wnioski do wszystkich wojewódzkich funduszy ochrony środowiska, między innymi w Kielcach i w Warszawie.',
 };

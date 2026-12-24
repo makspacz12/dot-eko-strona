@@ -34,7 +34,7 @@ Teksty są w plikach danych, nie w komponentach:
 
 | Plik | Co zawiera |
 | --- | --- |
-| `src/data/site.ts` | dane firmy, kontakt, menu, nagłówek, liczby, oferta, kroki współpracy, część dla właścicieli domów, blok o właścicielce, obszar działania, tytuł i opis dla wyszukiwarek |
+| `src/data/site.ts` | dane firmy, kontakt, menu, nagłówek, liczby, oferta, kroki współpracy, część dla właścicieli domów, blok o właścicielce, obszar działania (wiersz w kontakcie), tytuł i opis dla wyszukiwarek |
 | `src/data/programs.ts` | programy dotacyjne: kwoty, warunki, terminy, ceny usług |
 | `src/data/content.ts` | pakiety dla firm, cennik, opinie, częste pytania |
 

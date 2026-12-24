@@ -1,6 +1,6 @@
 ---
 import clouds from '../assets/clouds.webp';
-import { company, contact } from '../data/site';
+import { area, company, contact } from '../data/site';
 import { pl } from '../lib/typo';
 ---
 
@@ -36,6 +36,10 @@ import { pl } from '../lib/typo';
           {company.street}<br />
           {company.city}
         </dd>
+      </div>
+      <div>
+        <dt>Gdzie działamy</dt>
+        <dd>{pl(area.text)}</dd>
       </div>
       <div>
         <dt>Dane spółki</dt>
