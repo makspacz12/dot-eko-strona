@@ -10,6 +10,9 @@ The page is in Polish. Read this file before changing anything.
 - `src/data/content.ts`: price list, customer recommendations, FAQ.
 - `src/components/*.astro`: one component per section, styles scoped to the component.
 - `src/lib/schema.ts`: schema.org data, built from the data files.
+- `src/lib/riffle.ts`: geometry and timing of the card shuffle in the hero (`src/components/HeroCard.astro`, `src/scripts/sheet.ts`).
+  The path is physically possible on purpose: no sheet passes through another. Keep it that way when you change timings,
+  otherwise browsers that sort by depth and browsers that sort by z-index draw different pictures.
 - `src/pages/llms.txt.ts`, `robots.txt.ts`, `sitemap.xml.ts`, `kontakt.vcf.ts`, `manifest.webmanifest.ts`: generated files.
 
 Change texts in the data files, not in the components. `llms.txt`, the structured data and the contact card are
