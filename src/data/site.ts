@@ -129,3 +129,30 @@ export const owner = {
   ],
   facebookLabel: 'Zobacz moją stronę na Facebooku',
 };
+
+/** Page title and description for search engines. Local names first, the whole country second. */
+export const seo = {
+  title: 'Dot-Eko Starachowice. Wnioski o dotacje dla firm i właścicieli domów',
+  description:
+    'Dot-Eko ze Starachowic przygotowuje i rozlicza wnioski o dotacje: Czyste Powietrze, Moje Ciepło, magazyny energii. Dla firm i właścicieli domów w całej Polsce.',
+};
+
+/** Where the company works. Only geography and facts the company states itself (remote work, clients from all of Poland). */
+export const area = {
+  title: 'Siedziba w Starachowicach, klienci z całej Polski',
+  text: 'Pracujemy zdalnie: przez telefon, mail i WhatsApp. Wnioski składa się elektronicznie, więc pomagamy klientom z każdego województwa. Siedzibę mamy w Starachowicach, w województwie świętokrzyskim, blisko granicy z mazowieckim.',
+  places: [
+    'Starachowice',
+    'Ostrowiec Świętokrzyski',
+    'Skarżysko-Kamienna',
+    'Wąchock',
+    'Iłża',
+    'Kielce',
+    'Radom',
+    'województwo świętokrzyskie',
+    'województwo mazowieckie',
+    'cała Polska',
+  ],
+  fundsNote:
+    'Wnioski w programie Czyste Powietrze trafiają do wojewódzkiego funduszu ochrony środowiska, na przykład w Kielcach albo w Warszawie. Obsługujemy wnioski do wszystkich funduszy wojewódzkich.',
+};

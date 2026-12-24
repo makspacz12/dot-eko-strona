@@ -82,7 +82,7 @@ export const programs: Program[] = [
     facts: [
       'Kwota z naboru jesienią 2026 r.: do 200 000 zł, do 65% refundacji, na instalację do 50 kW z magazynem energii.',
       'Analizujemy gospodarstwo, przygotowujemy dokumentację i składamy wniosek.',
-      'Nabory dla rolników są krótkie, dlatego warto zgłosić klienta wcześniej.',
+      'Ostatni nabór trwał od 5 października do 3 listopada 2026 r. Terminu kolejnego ARiMR jeszcze nie podała, dlatego warto zgłosić się wcześniej.',
     ],
     service: 'Wycena po rozmowie',
   },

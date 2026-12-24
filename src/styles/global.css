@@ -49,6 +49,7 @@ body {
   font-size: 18px;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+  overflow-x: hidden; /* fallback for browsers without overflow: clip */
   overflow-x: clip;
 }
 h1, h2, h3, h4, p, dl, dd, ol, ul, figure, blockquote { margin: 0; }

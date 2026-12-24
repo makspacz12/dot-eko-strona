@@ -63,6 +63,10 @@ export const faq = [
     a: 'Tak. Właściciele domów i rolnicy mogą zlecić nam wniosek bezpośrednio. Kontakt dla osób prywatnych znajdziesz niżej.',
   },
   {
+    q: 'Czy muszę przyjechać do Starachowic?',
+    a: 'Nie. Wszystko załatwiamy zdalnie: przez telefon, mail i WhatsApp, a wniosek składamy elektronicznie. Tak samo obsługujemy klienta ze Starachowic, z Ostrowca Świętokrzyskiego, z Radomia i z drugiego końca Polski.',
+  },
+  {
     q: 'Czy Dot-Eko przyznaje dotacje?',
     a: 'Nie. Dotacje przyznają Narodowy Fundusz Ochrony Środowiska i Gospodarki Wodnej, fundusze wojewódzkie oraz ARiMR. My przygotowujemy dokumenty i prowadzimy sprawę.',
   },

@@ -1,0 +1,39 @@
+# Notes for AI coding agents
+
+This repository holds the one-page website of Dot-Eko Sp. z o.o. (subsidy applications, Starachowice, Poland).
+The page is in Polish. Read this file before changing anything.
+
+## Where things live
+
+- `src/data/site.ts`: company data, contact, hero, offer, process steps, owner block, service area, SEO title and description.
+- `src/data/programs.ts`: subsidy programmes (amounts, dates, prices of the service).
+- `src/data/content.ts`: price list, customer recommendations, FAQ.
+- `src/components/*.astro`: one component per section, styles scoped to the component.
+- `src/lib/schema.ts`: schema.org data, built from the data files.
+- `src/pages/llms.txt.ts`, `robots.txt.ts`, `sitemap.xml.ts`, `kontakt.vcf.ts`, `manifest.webmanifest.ts`: generated files.
+
+Change texts in the data files, not in the components. `llms.txt`, the structured data and the contact card are
+generated from the same data, so they follow automatically.
+
+## Rules
+
+1. Every fact must have a source: the company's Facebook page, its KRS entry, or the official programme pages
+   (NFOŚiGW, WFOŚiGW, ARiMR). Do not invent prices, amounts, dates, reviews or claims of effectiveness.
+2. Programme amounts and dates go out of date. When you touch them, check the current rules and update `rulesNote`.
+3. Recommendations are short excerpts of public Facebook recommendations. Do not reword them and do not add new ones
+   that are not on the Facebook page.
+4. The owner block is written in the first person, in the owner's voice. Keep it that way.
+5. No dash characters (en dash, em dash) in visible text. Wrap visible strings in `pl()` from `src/lib/typo.ts`.
+6. Code comments are in English.
+7. The page must work without JavaScript, respect `prefers-reduced-motion`, and have no horizontal scroll from 320 px up.
+8. Keep it light: no client-side framework, no third-party scripts, no web fonts from other hosts.
+
+## Commands
+
+```bash
+npm install
+npm run dev      # http://localhost:4321/dot-eko-strona/
+npm run build    # type check (astro check) and static build to dist/
+```
+
+A push to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`.

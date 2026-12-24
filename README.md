@@ -34,12 +34,27 @@ Teksty są w plikach danych, nie w komponentach:
 
 | Plik | Co zawiera |
 | --- | --- |
-| `src/data/site.ts` | dane firmy, kontakt, menu, nagłówek, liczby, oferta, kroki współpracy, część dla właścicieli domów, blok o właścicielce |
+| `src/data/site.ts` | dane firmy, kontakt, menu, nagłówek, liczby, oferta, kroki współpracy, część dla właścicieli domów, blok o właścicielce, obszar działania, tytuł i opis dla wyszukiwarek |
 | `src/data/programs.ts` | programy dotacyjne: kwoty, warunki, terminy, ceny usług |
 | `src/data/content.ts` | pakiety dla firm, cennik, opinie, częste pytania |
 
 Komponenty są w `src/components/`, style wspólne w `src/styles/global.css`.
 Funkcja `pl()` z `src/lib/typo.ts` pilnuje polskiej typografii (spójniki nie zostają na końcu linii).
+
+## Wyszukiwarki i asystenci AI
+
+- Strona jest widoczna dla wyszukiwarek (bez `noindex`). Tytuł i opis są w `seo` w `src/data/site.ts`.
+- W nagłówku są dane strukturalne schema.org (firma, cennik, częste pytania), adres kanoniczny i obrazek do podglądu linku (`public/og.jpg`).
+- Generowane pliki: `sitemap.xml`, `robots.txt`, `llms.txt` (opis firmy dla asystentów AI), `kontakt.vcf` (wizytówka do telefonu), `manifest.webmanifest`.
+- `robots.txt` działa tylko w katalogu głównym domeny, czyli dopiero po przeniesieniu strony na własną domenę.
+- `AGENTS.md` to instrukcja dla agentów AI, które edytują to repozytorium.
+
+Do zrobienia ręcznie, bo wymaga kont właścicielki:
+
+1. Własna domena (np. z nazwą firmy) i ustawienie `SITE_URL` oraz `SITE_BASE`.
+2. Zgłoszenie strony i mapy witryny w Google Search Console oraz Bing Webmaster Tools (z indeksu Binga korzysta wyszukiwanie w ChatGPT).
+3. Profil Firmy w Google z tym samym adresem i telefonem. Dla zapytań lokalnych (Starachowice, Ostrowiec) to ważniejsze niż sama strona.
+4. Link do strony w profilu na Facebooku.
 
 ## Wdrożenie
 
@@ -66,7 +81,7 @@ w kroku budowania albo zmień wartości domyślne w `astro.config.mjs`.
    link na pierwszym ekranie i sekcję „Dla domu”. Na Facebooku firma pisze głównie do osób prywatnych.
 2. Aktualizować kwoty i terminy programów w `src/data/programs.ts` po każdej zmianie zasad (stan na grudzień 2026 r.).
 3. Dodać zdjęcie właścicielki do bloku „Nazywam się Anna Angielska” (`src/components/Owner.astro`), jeśli je przekaże.
-4. Usunąć atrybut `noindex` w `src/pages/index.astro`, żeby strona była widoczna w wyszukiwarkach.
+4. Potwierdzić z właścicielką tekst w pierwszej osobie w bloku o niej.
 
 ## Źródła treści
 
