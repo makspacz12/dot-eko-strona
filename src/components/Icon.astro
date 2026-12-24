@@ -1,6 +1,6 @@
 ---
 // Small line icons drawn on a 24 px grid. Decorative by default.
-export type IconName = 'tools' | 'doc' | 'coins' | 'chart' | 'team' | 'award' | 'home' | 'phone' | 'chat' | 'check';
+export type IconName = 'tools' | 'doc' | 'coins' | 'chart' | 'team' | 'award' | 'home' | 'phone' | 'chat' | 'check' | 'external';
 interface Props {
   name: IconName;
   size?: number;
@@ -70,4 +70,11 @@ const { name, size = 24 } = Astro.props;
     </>
   )}
   {name === 'check' && <path d="m5 12.5 4.5 4.5L19 7.5" />}
+  {name === 'external' && (
+    <>
+      <path d="M9 6.5H6.5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V15" />
+      <path d="M13 5.5h5.5V11" />
+      <path d="m18.5 5.5-7.5 7.5" />
+    </>
+  )}
 </svg>

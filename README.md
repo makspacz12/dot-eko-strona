@@ -34,7 +34,7 @@ Teksty są w plikach danych, nie w komponentach:
 
 | Plik | Co zawiera |
 | --- | --- |
-| `src/data/site.ts` | dane firmy, kontakt, menu, nagłówek, liczby, oferta, kroki współpracy, część dla właścicieli domów |
+| `src/data/site.ts` | dane firmy, kontakt, menu, nagłówek, liczby, oferta, kroki współpracy, część dla właścicieli domów, blok o właścicielce |
 | `src/data/programs.ts` | programy dotacyjne: kwoty, warunki, terminy, ceny usług |
 | `src/data/content.ts` | pakiety dla firm, cennik, opinie, częste pytania |
 
@@ -65,7 +65,8 @@ w kroku budowania albo zmień wartości domyślne w `astro.config.mjs`.
 1. Zdecydować, do kogo strona mówi najpierw. Teraz są to firmy instalacyjne, a osoby prywatne mają
    link na pierwszym ekranie i sekcję „Dla domu”. Na Facebooku firma pisze głównie do osób prywatnych.
 2. Aktualizować kwoty i terminy programów w `src/data/programs.ts` po każdej zmianie zasad (stan na grudzień 2026 r.).
-3. Usunąć atrybut `noindex` w `src/pages/index.astro`, żeby strona była widoczna w wyszukiwarkach.
+3. Dodać zdjęcie właścicielki do bloku „Wnioski prowadzi Anna Angielska” (`src/components/Owner.astro`), jeśli je przekaże.
+4. Usunąć atrybut `noindex` w `src/pages/index.astro`, żeby strona była widoczna w wyszukiwarkach.
 
 ## Źródła treści
 

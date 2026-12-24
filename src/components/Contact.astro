@@ -12,6 +12,7 @@ import { pl } from '../lib/typo';
       <a class="phone" href={`tel:${contact.tel}`}>{contact.phone}</a>
       <div>
         <a class="btn" href={contact.whatsapp} rel="noopener">Napisz na WhatsApp</a>
+        <a class="btn" href={contact.facebook} rel="noopener">Strona na Facebooku</a>
       </div>
     </div>
     <dl>
@@ -82,7 +83,7 @@ import { pl } from '../lib/typo';
     transition: color 0.15s;
   }
   .phone:hover { color: var(--dusty); }
-  .btn { margin-top: 28px; border-color: #fff; color: #fff; }
+  .btn { margin: 28px 10px 0 0; border-color: #fff; color: #fff; }
   .btn:hover { background: #fff; color: var(--ink); }
   dl { border-top: 1px solid rgba(255, 255, 255, 0.35); }
   dl div { display: grid; grid-template-columns: 7.4em minmax(0, 1fr); gap: 16px; padding-block: 15px; border-bottom: 1px solid rgba(255, 255, 255, 0.2); }

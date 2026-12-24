@@ -114,3 +114,14 @@ export const homeowners = {
     'Wzór wniosku na magazyn energii w PDF: 249 zł',
   ],
 };
+
+/** The person behind the company. Facts come from her own Facebook and LinkedIn profiles. */
+export const owner = {
+  title: 'Wnioski prowadzi Anna Angielska',
+  role: 'Właścicielka Dot-Eko, Starachowice',
+  paragraphs: [
+    'Prowadzi Dot-Eko od 2019 roku i zajmuje się jednym: dotacjami na ekologiczne inwestycje. Obsługuje klientów indywidualnych i firmy wykonawcze z całej Polski.',
+    'Na Facebooku na bieżąco opisuje zmiany w programach i terminy naborów. Jej stronę obserwuje 6,2 tys. osób.',
+  ],
+  facebookLabel: 'Zobacz stronę na Facebooku',
+};
