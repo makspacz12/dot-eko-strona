@@ -1,104 +1,91 @@
-// The stack of application sheets in the hero.
-// The top sheet ticks its four steps, then lifts off the stack, spins once (its back says "done")
-// and lands as the next programme.
-// The stack leans towards the mouse pointer. Everything stops while the stack is off screen.
+// The deck of application sheets in the hero.
+// The top sheet ticks its four steps, then the deck is shuffled and the next programme lies on top.
+// The deck leans towards the mouse pointer. Everything stops while it is off screen.
 
-interface Sheet {
-  name: string;
-  investment: string;
-  figure: string;
-}
-
-const TICK_MS = 800; // between two ticks
-const HOLD_MS = 550; // completed sheet stays before it spins
-const SPIN_MS = 1250; // one full spin, with a short stop on the back
+const TICK_MS = 520; // between two ticks
+const HOLD_MS = 420; // completed sheet stays before the shuffle
+const BEAT_MS = 165; // one beat of the shuffle; a sheet flies out for one beat and slips under for one
+const MOVES = 3; // sheets taken off the top per shuffle (with four sheets, every programme gets its turn)
 
 const root = document.querySelector<HTMLElement>('[data-sheet].live');
-const card = root?.querySelector<HTMLElement>('[data-card]');
 const stack = root?.querySelector<HTMLElement>('[data-stack]');
 
-if (root && card && stack) {
-  const top: HTMLElement = card; // typed copy; narrowing does not reach into the functions below
-  const sheets = JSON.parse(root.dataset.sheets ?? '[]') as Sheet[];
-  const rows = Array.from(root.querySelectorAll<HTMLElement>('li'));
-  const status = root.querySelector<HTMLElement>('[data-status]');
-  const ghosts = Array.from(root.querySelectorAll<HTMLElement>('.ghost'));
-  const nextName = root.querySelector<HTMLElement>('[data-next]');
-  const fields = {
-    name: root.querySelector<HTMLElement>('[data-name]'),
-    investment: root.querySelector<HTMLElement>('[data-investment]'),
-    figure: root.querySelector<HTMLElement>('[data-figure]'),
-  };
-
-  type Phase = 'tick' | 'spin';
-  let phase: Phase = 'tick';
-  let sheet = 0;
-  let done = 0; // how many steps are ticked
+if (root && stack) {
+  // Current order of the deck, top sheet first
+  let deck = Array.from(root.querySelectorAll<HTMLElement>('[data-card]'));
+  let done = 0; // steps ticked on the top sheet
   let timer: number | undefined;
   let onScreen = false;
 
-  const paint = (): void => {
-    rows.forEach((row, i) => row.classList.toggle('on', i < done));
+  const paint = (card: HTMLElement | undefined, ticked: number): void => {
+    if (!card) return;
+    const rows = card.querySelectorAll('li');
+    rows.forEach((row, i) => row.classList.toggle('on', i < ticked));
+    const status = card.querySelector<HTMLElement>('[data-status]');
     if (status) {
-      status.textContent = done === rows.length ? 'gotowe' : `krok ${Math.max(done, 1)} z ${rows.length}`;
-      status.classList.toggle('done', done === rows.length);
+      status.textContent = ticked === rows.length ? 'gotowe' : `krok ${Math.max(ticked, 1)} z ${rows.length}`;
+      status.classList.toggle('done', ticked === rows.length);
     }
   };
+
+  // Sheets leave the top one after another, alternately to the right and to the left, and slip back
+  // in at the bottom while the rest moves up. All key moments fall on whole beats.
+  const shuffle = (): void => {
+    const size = deck.length;
+    const beats = MOVES + 1;
+    const css = getComputedStyle(stack);
+    const slots = deck.map((_, i) => css.getPropertyValue(`--s${i}`).trim());
+
+    deck.forEach((card, start) => {
+      const frames: Keyframe[] = [];
+      for (let beat = 0; beat <= beats; beat += 1) {
+        const taken = Math.min(beat, MOVES); // sheets already taken off the top
+        let transform: string | undefined;
+        if (start < MOVES && beat === start + 1) {
+          // Shorter to the left, where the headline is
+          transform = start % 2 === 0 ? 'translate3d(74%, -22px, 30px) rotateZ(11deg)' : 'translate3d(-42%, -22px, 30px) rotateZ(-10deg)';
+        } else {
+          const slot = beat <= start ? start - taken : start - taken + size;
+          transform = slots[slot];
+        }
+        frames.push({ transform, offset: beat / beats, easing: 'cubic-bezier(0.4, 0, 0.3, 1)' });
+      }
+      card.animate(frames, { duration: beats * BEAT_MS });
+
+      card.style.zIndex = String(size - start);
+      if (start < MOVES) {
+        // Fully out to the side: from here on the sheet travels underneath the others
+        window.setTimeout(() => {
+          card.style.zIndex = String(-start);
+          paint(card, 0);
+        }, (start + 1) * BEAT_MS);
+      }
+    });
+
+    // The new order is the resting state; the animation above plays on top of it
+    deck = [...deck.slice(MOVES), ...deck.slice(0, MOVES)];
+    deck.forEach((card, slot) => {
+      card.dataset.slot = String(slot);
+      if (slot === 0) card.removeAttribute('aria-hidden');
+      else card.setAttribute('aria-hidden', 'true');
+    });
+    window.setTimeout(() => deck.forEach((card) => (card.style.zIndex = '')), beats * BEAT_MS);
+  };
+
   const wait = (ms: number): void => {
     timer = window.setTimeout(step, ms);
   };
-
-  // The sheet lifts off the stack, spins once and lands again. Half way round its back faces the
-  // visitor ("done"); that is when the front gets the next programme written on it, unseen.
-  const spin = (): void => {
-    const upcoming = sheets[(sheet + 1) % sheets.length];
-    if (nextName && upcoming) nextName.textContent = upcoming.name;
-    top.animate(
-      [
-        { transform: 'translateZ(0) rotateY(0deg) rotateX(0deg)', easing: 'cubic-bezier(0.55, 0, 0.3, 1)' },
-        { transform: 'translateZ(140px) rotateY(-180deg) rotateX(7deg)', offset: 0.42, easing: 'linear' },
-        { transform: 'translateZ(140px) rotateY(-180deg) rotateX(7deg)', offset: 0.6, easing: 'cubic-bezier(0.55, 0, 0.3, 1)' },
-        { transform: 'translateZ(0) rotateY(-360deg) rotateX(0deg)' },
-      ],
-      { duration: SPIN_MS },
-    );
-    // The blank sheets underneath shuffle up a little while the top one is in the air
-    for (const ghost of ghosts) {
-      const rest = getComputedStyle(ghost).transform;
-      ghost.animate([{ transform: rest }, { transform: `${rest} translate3d(0, -16px, 50px)`, offset: 0.5 }, { transform: rest }], {
-        duration: SPIN_MS,
-        easing: 'ease-in-out',
-      });
-    }
-    // Not tied to the pause logic: once a spin has started, the sheet must always get its new text
-    window.setTimeout(() => {
-      sheet = (sheet + 1) % sheets.length;
-      const data = sheets[sheet];
-      if (data) {
-        if (fields.name) fields.name.textContent = data.name;
-        if (fields.investment) fields.investment.textContent = data.investment;
-        if (fields.figure) fields.figure.textContent = data.figure;
-      }
-      done = 0;
-      paint();
-    }, SPIN_MS * 0.5);
-  };
-
   function step(): void {
-    if (phase === 'spin') {
-      spin();
-      phase = 'tick';
-      wait(SPIN_MS + TICK_MS * 0.5);
+    const total = deck[0]?.querySelectorAll('li').length ?? 0;
+    if (done === total) {
+      shuffle();
+      done = 0;
+      wait((MOVES + 1) * BEAT_MS + 260);
       return;
     }
     done += 1;
-    paint();
-    if (done === rows.length) {
-      phase = 'spin';
-      wait(HOLD_MS);
-    } else {
-      wait(TICK_MS);
-    }
+    paint(deck[0], done);
+    wait(done === total ? HOLD_MS : TICK_MS);
   }
 
   const sync = (): void => {
@@ -111,7 +98,7 @@ if (root && card && stack) {
     }
   };
 
-  paint();
+  deck.forEach((card) => paint(card, 0));
   new IntersectionObserver((entries) => {
     onScreen = entries.some((entry) => entry.isIntersecting);
     sync();

@@ -14,7 +14,7 @@ Podgląd: https://makspacz12.github.io/dot-eko-strona/
 - **GitHub Actions** buduje stronę i wdraża ją na GitHub Pages po każdym pushu do `main`.
 
 Cała strona waży około 175 KB razem z fontem i grafiką nieba. JavaScript to trzy krótkie skrypty:
-stos kart wniosku w 3D na pierwszym ekranie (kroki odhaczają się, karta się obraca), liczniki w pasku z liczbami oraz chowanie przycisku WhatsApp
+stos kart wniosku w 3D na pierwszym ekranie (kroki odhaczają się, potem karty się tasują), liczniki w pasku z liczbami oraz chowanie przycisku WhatsApp
 na pierwszym ekranie telefonu. Bez JavaScriptu strona pokazuje komplet treści.
 
 ## Płynność

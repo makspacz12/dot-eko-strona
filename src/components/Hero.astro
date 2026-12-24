@@ -65,6 +65,7 @@ import { pl } from '../lib/typo';
     gap: clamp(28px, 5vw, 72px);
     align-items: center;
   }
+  .text { position: relative; z-index: 1; } /* above a sheet flying past during the shuffle */
   h1 {
     font-size: clamp(2.35rem, 4.9vw, 4.1rem);
     line-height: 1.04;
