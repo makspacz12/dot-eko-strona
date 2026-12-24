@@ -1,0 +1,50 @@
+---
+import { business, contact } from '../data/site';
+import { pl } from '../lib/typo';
+---
+
+<section class="section b2b" id="firmy">
+  <div class="wrap grid">
+    <div>
+      <h2>{pl('Montujesz, a my zajmujemy się dotacją Twojego klienta')}</h2>
+      <p class="lead">
+        {pl('Dla firm, które instalują pompy ciepła, fotowoltaikę i magazyny energii, działamy jak zewnętrzny dział dotacji.')}
+      </p>
+      <ul>
+        {business.points.map((point) => <li>{pl(point)}</li>)}
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Szkolenia z certyfikatem ISO 9001:2015</h3>
+      <p>
+        {pl('Nasz system zarządzania jakością przeszedł audyt Europejskiego Centrum Jakości i Promocji w zakresie szkoleń, warsztatów i działań rozwojowo-edukacyjnych.')}
+      </p>
+      <p>
+        {pl('Certyfikat pozwala publikować nasze szkolenia w Bazie Usług Rozwojowych. Dzięki temu firmy mogą starać się o dofinansowanie szkolenia, nawet od 80 do 100%.')}
+      </p>
+      <p class="fig">{pl('Szkolenie Premium: 4500 zł netto. Program układamy pod potrzeby Twojego zespołu.')}</p>
+      <a class="btn btn-solid" href={`mailto:${contact.emailBusiness}?subject=${encodeURIComponent('Współpraca dla firmy')}`}>
+        Napisz: {contact.emailBusiness}
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .b2b { background: var(--dusty); }
+  .grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(32px, 6vw, 96px); align-items: start; }
+  h2 { max-width: 13em; }
+  .lead { margin-top: 20px; color: var(--ink); }
+  ul { margin-top: 30px; border-top: 1.5px solid var(--ink); }
+  li { padding-block: 14px; border-bottom: 1px solid rgba(20, 34, 58, 0.28); font-weight: 500; }
+  .card { background: var(--paper); border: 1px solid rgba(20, 34, 58, 0.25); border-radius: 18px; padding: clamp(24px, 3vw, 36px); box-shadow: 0 30px 50px -38px rgba(20, 34, 58, 0.7); }
+  .card h3 { font-size: 1.6rem; margin-bottom: 12px; }
+  .card p { color: var(--ink-soft); }
+  .card p + p { margin-top: 12px; }
+  .card .fig { color: var(--ink); font-weight: 600; }
+  .card .btn { margin-top: 22px; width: 100%; }
+
+  @media (max-width: 1020px) {
+    .grid { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

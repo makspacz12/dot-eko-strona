@@ -1,0 +1,54 @@
+---
+import { faq } from '../data/content';
+import { pl } from '../lib/typo';
+---
+
+<section class="section faq" id="pytania">
+  <div class="wrap split">
+    <div class="split-head">
+      <h2>Częste pytania</h2>
+    </div>
+    <div class="list">
+      {
+        faq.map((item) => (
+          <details>
+            <summary>
+              {pl(item.q)}
+              <span class="pm" aria-hidden="true" />
+            </summary>
+            <p>{pl(item.a)}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq { background: var(--paper); border-block: 1px solid var(--rule); }
+  .list { border-top: 1.5px solid var(--ink); }
+  details { border-bottom: 1px solid var(--rule); }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    list-style: none;
+    cursor: pointer;
+    padding-block: 20px;
+    font: 500 1.3rem/1.25 var(--serif);
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--pen); }
+  .pm { position: relative; flex: none; width: 22px; height: 22px; }
+  .pm::before,
+  .pm::after { content: ''; position: absolute; left: 3px; right: 3px; top: 50%; height: 1.5px; background: currentColor; transition: transform 0.2s; }
+  .pm::after { transform: rotate(90deg); }
+  details[open] .pm::after { transform: rotate(0); }
+  details p { padding: 0 48px 24px 0; color: var(--ink-soft); max-width: 44em; }
+
+  @media (max-width: 720px) {
+    summary { font-size: 1.16rem; }
+    details p { padding-right: 0; }
+  }
+</style>

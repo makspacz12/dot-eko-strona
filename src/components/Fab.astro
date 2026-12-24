@@ -1,0 +1,38 @@
+---
+// Floating shortcut to WhatsApp, always within reach of the thumb
+import Icon from './Icon.astro';
+import { contact } from '../data/site';
+---
+
+<a class="fab" href={contact.whatsapp} rel="noopener" aria-label="Napisz do nas na WhatsApp">
+  <Icon name="chat" size={26} />
+  <span>WhatsApp</span>
+</a>
+
+<style>
+  .fab {
+    position: fixed;
+    right: clamp(14px, 2.4vw, 28px);
+    bottom: clamp(14px, 2.4vw, 28px);
+    z-index: 55;
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    height: 56px;
+    padding: 0 15px;
+    border-radius: 28px;
+    background: #17a34a;
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 14px 30px -14px rgba(10, 80, 35, 0.9);
+    transition: background-color 0.15s;
+  }
+  .fab:hover { background: #128a3d; }
+  /* The label slides out on hover or keyboard focus, on screens wide enough for it */
+  .fab span { max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width 0.3s var(--ease), margin 0.3s var(--ease); }
+  @media (hover: hover) and (min-width: 721px) {
+    .fab:hover span,
+    .fab:focus-visible span { max-width: 6em; margin-left: 9px; }
+  }
+</style>

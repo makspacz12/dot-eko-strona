@@ -1,0 +1,69 @@
+---
+import Icon from './Icon.astro';
+import { compare } from '../data/site';
+import { pl } from '../lib/typo';
+---
+
+<section class="section compare">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>{pl('Wniosek można złożyć samemu. Z nami jest prościej.')}</h2>
+      <p class="lead">{pl('Ten sam wniosek, dwie drogi. Zobacz, co zdejmujemy z Twojej głowy.')}</p>
+    </div>
+    <div class="pair">
+      <article class="alone">
+        <h3>Samodzielnie</h3>
+        <ul>
+          {
+            compare.alone.map((line) => (
+              <li>
+                <Icon name="cross" size={18} />
+                <span>{pl(line)}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+      <article class="with">
+        <h3>Z Dot-Eko</h3>
+        <ul>
+          {
+            compare.withUs.map((line) => (
+              <li>
+                <Icon name="check" size={18} />
+                <span>{pl(line)}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 22px; align-items: stretch; }
+  article { padding: clamp(24px, 3.2vw, 42px); border-radius: 22px; }
+  h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+  ul { display: grid; gap: 0; margin-top: 22px; }
+  li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 14px; padding-block: 14px; border-top: 1px solid var(--line); }
+  li :global(svg) { margin-top: 4px; }
+
+  .alone { --line: var(--rule); background: #e3e8ee; color: var(--ink-soft); border: 1px solid var(--rule); }
+  .alone h3 { color: var(--ink); }
+  .alone :global(svg) { color: #8795a8; }
+
+  .with {
+    --line: rgba(255, 255, 255, 0.26);
+    position: relative;
+    color: #fff;
+    background: radial-gradient(120% 140% at 100% 0%, #5b86ee 0%, #2346c4 46%, #14223a 100%);
+    box-shadow: 0 34px 60px -40px rgba(35, 70, 196, 0.9);
+  }
+  .with :global(svg) { color: #cfe0ff; }
+  .with li span { font-weight: 500; }
+
+  @media (max-width: 860px) {
+    .pair { grid-template-columns: minmax(0, 1fr); }
+  }
+</style>

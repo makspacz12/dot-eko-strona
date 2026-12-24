@@ -1,0 +1,295 @@
+---
+import clouds from '../assets/clouds.webp';
+import Icon from './Icon.astro';
+import { contact, rulesNote } from '../data/site';
+import { heroPrograms } from '../data/programs';
+import { pl } from '../lib/typo';
+
+const first = heroPrograms[0];
+const mid = (heroPrograms.length - 1) / 2;
+const askBase = `${contact.whatsapp}?text=`;
+const askText = (name: string) => encodeURIComponent(`Dzień dobry, chcę zapytać o dotację: ${name}`);
+---
+
+<section class="hero" id="start" data-hero data-ask-base={askBase}>
+  <div class="sky" aria-hidden="true" style={`--clouds:url(${clouds.src})`}>
+    <div class="clouds far"></div>
+    <div class="clouds near"></div>
+  </div>
+
+  <div class="wrap intro">
+    <a class="news" href="#programy">
+      <b>Trwa nabór</b>
+      <span>{pl('Magazyny energii, do 19 000 zł dotacji')}</span>
+    </a>
+    <h1>
+      <span class="line">
+        Dotacja na
+        <span class="blank"><span data-typed>{first.phrase}</span><i class="caret" aria-hidden="true"></i></span>
+      </span>
+      <span class="line">bez papierologii.</span>
+    </h1>
+    <p class="lead">
+      {pl('Przygotujemy wniosek, złożymy go i rozliczymy dotację. Pomagamy właścicielom domów, rolnikom i firmom instalacyjnym z całej Polski.')}
+    </p>
+    <div class="cta">
+      <a class="btn btn-solid" href={`tel:${contact.tel}`}>
+        <Icon name="phone" />
+        Zadzwoń: {contact.phone}
+      </a>
+      <a class="btn btn-line" href={contact.whatsapp} rel="noopener">Napisz na WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="fan-zone" data-fan-zone>
+    <div class="fan" role="radiogroup" aria-label="Wybierz, co planujesz">
+      <div class="tilt" data-tilt>
+        {
+          heroPrograms.map((p, i) => (
+            <button
+              type="button"
+              class="sheet"
+              role="radio"
+              aria-checked={i === 0 ? 'true' : 'false'}
+              tabindex={i === 0 ? 0 : -1}
+              data-phrase={p.phrase}
+              data-name={p.name}
+              data-tone={p.tone}
+              style={`--i:${i};--o:${i - mid};--shift:${Math.sign(i)}`}
+            >
+              <span class="float">
+                <span class="paper">
+                  <span class="head">
+                    <Icon name={p.icon} size={22} />
+                    <span class="pname">{p.name}</span>
+                  </span>
+                  <span class="rows">
+                    <span class="row">
+                      <span class="k">Na co</span>
+                      <span class="v">{pl(p.goal)}</span>
+                    </span>
+                    <span class="row">
+                      <span class="k">Ile można dostać</span>
+                      <span class="v fig">{pl(p.figure)}</span>
+                      <span class="vn">{pl(p.figureNote)}</span>
+                    </span>
+                    <span class="row">
+                      <span class="k">Warto wiedzieć</span>
+                      <span class="v">{pl(p.heroFact)}</span>
+                    </span>
+                    <span class="row">
+                      <span class="k">Nasza usługa</span>
+                      <span class="v">{pl(p.heroService)}</span>
+                    </span>
+                  </span>
+                </span>
+              </span>
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="wrap ask">
+      <a class="btn btn-solid" data-ask href={`${askBase}${askText(first.name)}`} rel="noopener">
+        Zapytaj o: <span data-ask-name>{first.name}</span>
+      </a>
+      <p>{pl(`${rulesNote} Aktualne warunki potwierdzimy w rozmowie.`)}</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  import '../scripts/hero';
+</script>
+
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    padding-top: clamp(108px, 10.5vw, 148px);
+    padding-bottom: clamp(40px, 5vw, 72px);
+    overflow: clip;
+  }
+
+  /* ---------- Sky ---------- */
+  .sky {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 42%, #eaf1f8 78%, var(--bg) 100%);
+    overflow: hidden;
+  }
+  .clouds {
+    position: absolute;
+    left: 0;
+    width: 200%;
+    background-image: var(--clouds);
+    background-repeat: repeat-x;
+    will-change: transform;
+    animation: drift linear infinite;
+  }
+  .clouds.far { top: 2%; height: 46%; background-size: 50% 100%; opacity: 0.75; animation-duration: 260s; }
+  .clouds.near { top: 30%; height: 70%; background-size: 50% 100%; opacity: 0.9; animation-duration: 150s; animation-direction: reverse; }
+  @keyframes drift {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-50%, 0, 0); }
+  }
+
+  /* ---------- Headline block ---------- */
+  .intro { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .news {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 5px 14px 5px 5px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: #fff;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: background-color 0.15s;
+  }
+  .news:hover { background: var(--pen); }
+  .news span { white-space: nowrap; }
+  .news b { white-space: nowrap; padding: 3px 10px; border-radius: 999px; background: #fff; color: var(--ink); font-weight: 700; font-size: 0.8rem; }
+
+  h1 {
+    margin-top: 26px;
+    font-size: clamp(2.5rem, 5.3vw, 4.4rem);
+    line-height: 1.1;
+    letter-spacing: -0.022em;
+    text-wrap: wrap;
+  }
+  h1 .line { display: block; }
+  .blank {
+    display: inline-block;
+    min-width: var(--blank-w, 8.4em);
+    margin-left: 0.08em;
+    padding: 0 0.2em 0.04em;
+    text-align: left;
+    white-space: nowrap;
+    font-style: italic;
+    color: var(--pen);
+    background: rgba(255, 255, 255, 0.92);
+    border-radius: 0.14em;
+    box-shadow: inset 0 -0.07em 0 var(--pen), 0 0.25em 0.6em -0.35em rgba(20, 34, 58, 0.5);
+  }
+  .caret {
+    display: inline-block;
+    width: 0.045em;
+    height: 0.82em;
+    margin-left: 0.04em;
+    vertical-align: -0.06em;
+    background: var(--pen);
+    animation: blink 1.05s steps(1) infinite;
+  }
+  @keyframes blink {
+    50% { opacity: 0; }
+  }
+  .lead { margin-top: 22px; color: #33435c; font-size: 1.2rem; max-width: 36em; }
+  .cta { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+
+  /* ---------- Fan of application sheets ---------- */
+  .fan-zone { margin-top: clamp(34px, 4.2vw, 56px); }
+  .fan { position: relative; height: 436px; max-width: 1120px; margin-inline: auto; perspective: 1500px; }
+  .tilt {
+    position: absolute;
+    inset: 0;
+    transform-style: preserve-3d;
+    transform: rotateX(calc(var(--py, 0) * -5deg)) rotateY(calc(var(--px, 0) * 7deg));
+    transition: transform 0.35s ease-out;
+  }
+  .sheet {
+    position: absolute;
+    left: 50%;
+    bottom: 30px;
+    width: 256px;
+    margin-left: -128px;
+    padding: 0;
+    border: 0;
+    background: none;
+    text-align: left;
+    cursor: pointer;
+    transform-origin: 50% 100%;
+    /* --shift pushes the neighbours of the chosen sheet aside so their titles stay readable */
+    --x: calc(var(--o) * 212px + var(--shift, 0) * 30px);
+    transform: translate3d(var(--x), calc(var(--o) * var(--o) * 10px), calc(var(--i) * 12px)) rotate(calc(var(--o) * 4.5deg));
+    transition: transform 0.6s var(--ease);
+  }
+  .sheet:hover { transform: translate3d(var(--x), calc(var(--o) * var(--o) * 10px - 14px), calc(var(--i) * 12px)) rotate(calc(var(--o) * 4.5deg)); }
+  .sheet[aria-checked='true'] { transform: translate3d(var(--x), -34px, 96px) rotate(0deg) scale(1.07); }
+  .sheet:focus-visible { outline: none; }
+  .sheet:focus-visible .paper { outline: 3px solid var(--pen); outline-offset: 3px; }
+
+  .float { display: block; animation: bob 7s ease-in-out infinite; animation-delay: calc(var(--i) * -1.4s); }
+  @keyframes bob {
+    50% { transform: translateY(-7px); }
+  }
+  .paper {
+    display: block;
+    height: 372px;
+    background: var(--paper);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 26px 44px -30px rgba(20, 34, 58, 0.6);
+    transition: box-shadow 0.4s, border-color 0.4s;
+  }
+  .sheet[aria-checked='true'] .paper { border-color: var(--pen); box-shadow: 0 40px 60px -34px rgba(20, 34, 58, 0.7); }
+
+  .head {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 68px;
+    padding: 12px 16px;
+    background: var(--tone);
+    color: var(--tone-ink);
+  }
+  .head :global(svg) { flex: none; color: var(--tone-accent); }
+  .pname { font: 600 1.14rem/1.15 var(--serif); letter-spacing: -0.01em; }
+  .rows { display: block; padding: 6px 16px 14px; }
+  .row { display: block; padding-block: 9px; border-bottom: 1px dotted #9aa9bc; }
+  .row:last-child { border-bottom: 0; }
+  .k { display: block; font-size: 0.72rem; line-height: 1.2; color: var(--ink-soft); }
+  .v { display: block; margin-top: 2px; font-size: 0.9rem; line-height: 1.3; font-weight: 500; }
+  .fig { font: 600 1.6rem/1.1 var(--serif); letter-spacing: -0.015em; color: var(--pen); }
+  .vn { display: block; margin-top: 2px; font-size: 0.76rem; line-height: 1.25; color: var(--ink-soft); }
+
+  .ask { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px 22px; margin-top: 8px; }
+  .ask p { font-size: 0.86rem; color: var(--ink-soft); max-width: 24em; line-height: 1.35; }
+
+  /* On narrower laptops the whole fan is scaled down a little so it never touches the edges */
+  @media (min-width: 1101px) and (max-width: 1290px) {
+    .fan { transform: scale(0.86); transform-origin: 50% 0; margin-bottom: -58px; }
+  }
+
+  /* ---------- Below the wide layout the fan becomes a swipeable row ---------- */
+  @media (max-width: 1100px) {
+    .fan {
+      height: auto;
+      max-width: none;
+      perspective: none;
+      display: flex;
+      gap: 14px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      padding: 10px var(--pad) 24px;
+      scrollbar-width: none;
+    }
+    .fan::-webkit-scrollbar { display: none; }
+    .tilt { display: contents; }
+    .sheet,
+    .sheet:hover,
+    .sheet[aria-checked='true'] { position: relative; left: auto; bottom: auto; margin: 0; flex: 0 0 256px; transform: none; scroll-snap-align: center; }
+    .float { animation: none; }
+    .ask { margin-top: 4px; }
+  }
+  @media (max-width: 720px) {
+    .blank { display: block; width: fit-content; min-width: 0; margin: 0.12em auto 0.16em; }
+    .lead { font-size: 1.08rem; }
+    .news { font-size: 0.82rem; gap: 8px; padding-right: 12px; }
+    .cta .btn { flex: 1 1 100%; }
+  }
+</style>

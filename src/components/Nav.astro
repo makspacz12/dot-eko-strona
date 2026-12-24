@@ -1,0 +1,61 @@
+---
+import { company, contact, nav } from '../data/site';
+---
+
+<header class="bar">
+  <div class="pill">
+    <a class="brand" href="#start" aria-label={`${company.name}, początek strony`}>
+      <svg class="mark" viewBox="0 0 34 34" aria-hidden="true">
+        <rect x="1.5" y="1.5" width="31" height="31" rx="4" fill="#fff" stroke="#14223A" stroke-width="2"></rect>
+        <path
+          d="M8.5 17.8c2.6 2.1 4.2 4.1 5.7 6.9 3.4-7.5 7.1-12.3 12.6-17"
+          fill="none"
+          stroke="#2346C4"
+          stroke-width="3.2"
+          stroke-linecap="round"
+          stroke-linejoin="round"></path>
+      </svg>
+      <span class="name">{company.name}</span>
+    </a>
+    <nav aria-label="Główna nawigacja">
+      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+    </nav>
+    <a class="btn btn-solid phone" href={`tel:${contact.tel}`}>{contact.phone}</a>
+  </div>
+</header>
+
+<style>
+  .bar {
+    position: fixed;
+    inset: 12px 0 auto;
+    z-index: 60;
+    padding-inline: clamp(12px, 3vw, 40px);
+    pointer-events: none;
+  }
+  .pill {
+    pointer-events: auto;
+    max-width: 1120px;
+    margin-inline: auto;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    padding: 8px 8px 8px 16px;
+    background: rgba(255, 255, 255, 0.78);
+    -webkit-backdrop-filter: blur(14px) saturate(1.5);
+    backdrop-filter: blur(14px) saturate(1.5);
+    border: 1px solid rgba(20, 34, 58, 0.1);
+    border-radius: 16px;
+    box-shadow: 0 10px 34px -20px rgba(20, 34, 58, 0.55);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; margin-right: auto; }
+  .mark { width: 30px; height: 30px; flex: none; }
+  .name { font: 700 1.35rem/1 var(--serif); letter-spacing: -0.01em; }
+  nav { display: flex; gap: 4px; font-size: 0.96rem; font-weight: 500; }
+  nav a { text-decoration: none; padding: 9px 12px; border-radius: 9px; transition: background-color 0.15s; }
+  nav a:hover { background: rgba(20, 34, 58, 0.07); }
+  .phone { min-height: 44px; padding: 0.5em 1.05em; }
+
+  @media (max-width: 1020px) {
+    nav { display: none; }
+  }
+</style>

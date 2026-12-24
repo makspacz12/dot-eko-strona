@@ -1,0 +1,44 @@
+---
+import '../styles/global.css';
+import brygada from '../assets/fonts/brygada-1918-latin-wght-normal.woff2?url';
+import brygadaExt from '../assets/fonts/brygada-1918-latin-ext-wght-normal.woff2?url';
+import hanken from '../assets/fonts/hanken-grotesk-latin-wght-normal.woff2?url';
+import hankenExt from '../assets/fonts/hanken-grotesk-latin-ext-wght-normal.woff2?url';
+import clouds from '../assets/clouds.webp';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Keep the page out of search engines while it is a draft. */
+  noindex?: boolean;
+}
+const { title, description, noindex = false } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
+---
+
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#b9d5f1" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
+    <!-- The four files every first paint needs; italics load on demand -->
+    <link rel="preload" as="font" type="font/woff2" href={brygada} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={brygadaExt} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={hanken} crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href={hankenExt} crossorigin />
+    <!-- The sky texture is the largest element of the first screen -->
+    <link rel="preload" as="image" type="image/webp" href={clouds.src} fetchpriority="high" />
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,93 @@
+---
+import Icon from './Icon.astro';
+import { programs } from '../data/programs';
+import { rulesNote } from '../data/site';
+import { pl } from '../lib/typo';
+---
+
+<section class="section programs" id="programy">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Programy, które obsługujemy</h2>
+      <p class="lead">{pl('Przewijaj dalej. Każda karta to jeden program: dla kogo jest, na co można dostać pieniądze i jakie są warunki.')}</p>
+    </div>
+
+    <div class="stack">
+      {
+        programs.map((p, i) => (
+          <article class="card" data-tone={p.tone} style={`--i:${i}`} id={p.id}>
+            <div class="main">
+              <span class="chip">
+                <Icon name={p.icon} size={26} />
+              </span>
+              <h3>{p.name}</h3>
+              <p class="who">{pl(p.who)}</p>
+              <p class="what">{pl(p.what)}</p>
+            </div>
+            <div class="side">
+              <p class="figure">{pl(p.figure)}</p>
+              <p class="fnote">{pl(p.figureNote)}</p>
+              <ul>
+                {p.facts.map((fact) => (
+                  <li>
+                    <Icon name="check" size={18} />
+                    <span>{pl(fact)}</span>
+                  </li>
+                ))}
+              </ul>
+              <p class="service">
+                <span>Nasza usługa</span>
+                {pl(p.service)}
+              </p>
+            </div>
+          </article>
+        ))
+      }
+    </div>
+    <p class="note">{pl(`${rulesNote} Zasady naborów się zmieniają, dlatego przed złożeniem wniosku zawsze sprawdzamy aktualny regulamin.`)}</p>
+  </div>
+</section>
+
+<style>
+  .programs { background: var(--paper); border-block: 1px solid var(--rule); }
+  .stack { display: grid; gap: 22px; }
+  .card {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+    gap: clamp(24px, 5vw, 72px);
+    padding: clamp(24px, 3.4vw, 46px);
+    background: var(--tone);
+    color: var(--tone-ink);
+    border: 1px solid rgba(20, 34, 58, 0.14);
+    border-radius: 22px;
+    box-shadow: 0 -22px 44px -36px rgba(20, 34, 58, 0.55);
+  }
+  .chip {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 14px;
+    background: color-mix(in srgb, var(--tone-accent) 16%, transparent);
+    color: var(--tone-accent);
+  }
+  h3 { margin-top: 22px; font-size: clamp(1.9rem, 3.2vw, 2.7rem); line-height: 1.06; letter-spacing: -0.02em; }
+  .who { margin-top: 10px; font-weight: 600; color: var(--tone-accent); }
+  .what { margin-top: 16px; color: var(--tone-soft); max-width: 30em; }
+  .figure { font: 600 clamp(2.4rem, 5vw, 4rem)/1 var(--serif); letter-spacing: -0.03em; }
+  .fnote { margin-top: 8px; color: var(--tone-soft); }
+  ul { display: grid; gap: 10px; margin-top: 24px; padding-top: 22px; border-top: 1px solid color-mix(in srgb, var(--tone-ink) 22%, transparent); }
+  li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 12px; align-items: start; }
+  li :global(svg) { margin-top: 4px; color: var(--tone-accent); }
+  .service { margin-top: 22px; font-weight: 600; }
+  .service span { display: block; font-size: 0.82rem; font-weight: 500; color: var(--tone-soft); }
+  .note { margin-top: 26px; font-size: 0.92rem; color: var(--ink-soft); max-width: 52em; }
+
+  /* On roomy screens each card sticks under the previous ones, so the programmes pile up like a stack of folders */
+  @media (min-width: 900px) and (min-height: 720px) {
+    .card { position: sticky; top: calc(92px + var(--i) * 14px); min-height: min(440px, calc(100vh - 220px)); }
+  }
+  @media (max-width: 899px) {
+    .card { grid-template-columns: minmax(0, 1fr); border-radius: 18px; }
+  }
+</style>

@@ -1,0 +1,99 @@
+---
+import clouds from '../assets/clouds.webp';
+import { company, contact } from '../data/site';
+import { pl } from '../lib/typo';
+---
+
+<section class="contact" id="kontakt">
+  <div class="dusk" aria-hidden="true" style={`--clouds:url(${clouds.src})`}></div>
+  <div class="wrap grid">
+    <div>
+      <h2>{pl('Zadzwoń. Sprawdzimy, z jakiej dotacji możesz skorzystać.')}</h2>
+      <a class="phone" href={`tel:${contact.tel}`}>{contact.phone}</a>
+      <div>
+        <a class="btn" href={contact.whatsapp} rel="noopener">Napisz na WhatsApp</a>
+      </div>
+    </div>
+    <dl>
+      <div>
+        <dt>Osoby prywatne</dt>
+        <dd><a href={`mailto:${contact.emailPrivate}`}>{contact.emailPrivate}</a></dd>
+      </div>
+      <div>
+        <dt>Firmy</dt>
+        <dd><a href={`mailto:${contact.emailBusiness}`}>{contact.emailBusiness}</a></dd>
+      </div>
+      <div>
+        <dt>Facebook</dt>
+        <dd><a href={contact.facebook} rel="noopener">Wnioski o eko dotacje</a></dd>
+      </div>
+      <div>
+        <dt>Adres</dt>
+        <dd>
+          {company.legalName}<br />
+          {company.street}<br />
+          {company.city}
+        </dd>
+      </div>
+      <div>
+        <dt>NIP</dt>
+        <dd>{company.nip}</dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>{pl('Dot-Eko nie jest instytucją publiczną i nie przyznaje dotacji. Informacje o programach: stan na grudzień 2026 r.')}</p>
+    <p>© 2026 {company.legalName}</p>
+  </div>
+</footer>
+
+<style>
+  .contact { position: relative; isolation: isolate; padding-block: var(--section); color: #fff; overflow: clip; }
+  /* Evening version of the hero sky */
+  .dusk {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      var(--clouds) 50% 100% / 1600px auto repeat-x,
+      linear-gradient(180deg, #14223a 0%, #1b3157 55%, #2f4f86 100%);
+    background-blend-mode: soft-light, normal;
+    opacity: 1;
+  }
+  .contact a { text-decoration: none; }
+  .grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: end; }
+  h2 { font-size: clamp(2.2rem, 4.4vw, 3.5rem); }
+  .phone {
+    display: inline-block;
+    margin-top: 30px;
+    padding-bottom: 6px;
+    font: 500 clamp(2.7rem, 6.2vw, 4.9rem)/1 var(--serif);
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+    border-bottom: 2px solid var(--dusty);
+    transition: color 0.15s;
+  }
+  .phone:hover { color: var(--dusty); }
+  .btn { margin-top: 28px; border-color: #fff; color: #fff; }
+  .btn:hover { background: #fff; color: var(--ink); }
+  dl { border-top: 1px solid rgba(255, 255, 255, 0.35); }
+  dl div { display: grid; grid-template-columns: 7.2em minmax(0, 1fr); gap: 16px; padding-block: 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.2); }
+  dt { color: var(--dusty); font-size: 0.92rem; }
+  dd { overflow-wrap: anywhere; font-size: 0.98rem; }
+  dd a { border-bottom: 1px solid rgba(255, 255, 255, 0.45); }
+  dd a:hover { border-bottom-color: #fff; }
+
+  footer { background: #14223a; color: #b9c6d6; font-size: 0.88rem; border-top: 1px solid rgba(255, 255, 255, 0.2); }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 40px; justify-content: space-between; padding-block: 24px; }
+  footer p { max-width: 46em; }
+
+  @media (max-width: 1020px) {
+    .grid { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  }
+  @media (max-width: 720px) {
+    dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  }
+</style>
