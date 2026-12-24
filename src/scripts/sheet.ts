@@ -1,5 +1,6 @@
 // The stack of application sheets in the hero.
-// The top sheet ticks its four steps, turns over to show "done", then turns again as the next programme.
+// The top sheet ticks its four steps, then lifts off the stack, spins once (its back says "done")
+// and lands as the next programme.
 // The stack leans towards the mouse pointer. Everything stops while the stack is off screen.
 
 interface Sheet {
@@ -8,10 +9,9 @@ interface Sheet {
   figure: string;
 }
 
-const TICK_MS = 1050; // between two ticks
-const HOLD_MS = 900; // completed sheet stays before it turns
-const TURN_MS = 850; // one half turn (matches the CSS transition)
-const REAR_MS = 1500; // how long the back stays in view
+const TICK_MS = 800; // between two ticks
+const HOLD_MS = 550; // completed sheet stays before it spins
+const SPIN_MS = 1250; // one full spin, with a short stop on the back
 
 const root = document.querySelector<HTMLElement>('[data-sheet].live');
 const card = root?.querySelector<HTMLElement>('[data-card]');
@@ -22,7 +22,7 @@ if (root && card && stack) {
   const sheets = JSON.parse(root.dataset.sheets ?? '[]') as Sheet[];
   const rows = Array.from(root.querySelectorAll<HTMLElement>('li'));
   const status = root.querySelector<HTMLElement>('[data-status]');
-  const rear = root.querySelector<HTMLElement>('.rear');
+  const ghosts = Array.from(root.querySelectorAll<HTMLElement>('.ghost'));
   const nextName = root.querySelector<HTMLElement>('[data-next]');
   const fields = {
     name: root.querySelector<HTMLElement>('[data-name]'),
@@ -30,7 +30,7 @@ if (root && card && stack) {
     figure: root.querySelector<HTMLElement>('[data-figure]'),
   };
 
-  type Phase = 'tick' | 'turn-to-rear' | 'turn-to-front' | 'settle';
+  type Phase = 'tick' | 'spin';
   let phase: Phase = 'tick';
   let sheet = 0;
   let done = 0; // how many steps are ticked
@@ -44,62 +44,60 @@ if (root && card && stack) {
       status.classList.toggle('done', done === rows.length);
     }
   };
-  const turn = (value: number): void => top.style.setProperty('--turn', String(value));
   const wait = (ms: number): void => {
     timer = window.setTimeout(step, ms);
   };
 
+  // The sheet lifts off the stack, spins once and lands again. Half way round its back faces the
+  // visitor ("done"); that is when the front gets the next programme written on it, unseen.
+  const spin = (): void => {
+    const upcoming = sheets[(sheet + 1) % sheets.length];
+    if (nextName && upcoming) nextName.textContent = upcoming.name;
+    top.animate(
+      [
+        { transform: 'translateZ(0) rotateY(0deg) rotateX(0deg)', easing: 'cubic-bezier(0.55, 0, 0.3, 1)' },
+        { transform: 'translateZ(140px) rotateY(-180deg) rotateX(7deg)', offset: 0.42, easing: 'linear' },
+        { transform: 'translateZ(140px) rotateY(-180deg) rotateX(7deg)', offset: 0.6, easing: 'cubic-bezier(0.55, 0, 0.3, 1)' },
+        { transform: 'translateZ(0) rotateY(-360deg) rotateX(0deg)' },
+      ],
+      { duration: SPIN_MS },
+    );
+    // The blank sheets underneath shuffle up a little while the top one is in the air
+    for (const ghost of ghosts) {
+      const rest = getComputedStyle(ghost).transform;
+      ghost.animate([{ transform: rest }, { transform: `${rest} translate3d(0, -16px, 50px)`, offset: 0.5 }, { transform: rest }], {
+        duration: SPIN_MS,
+        easing: 'ease-in-out',
+      });
+    }
+    // Not tied to the pause logic: once a spin has started, the sheet must always get its new text
+    window.setTimeout(() => {
+      sheet = (sheet + 1) % sheets.length;
+      const data = sheets[sheet];
+      if (data) {
+        if (fields.name) fields.name.textContent = data.name;
+        if (fields.investment) fields.investment.textContent = data.investment;
+        if (fields.figure) fields.figure.textContent = data.figure;
+      }
+      done = 0;
+      paint();
+    }, SPIN_MS * 0.5);
+  };
+
   function step(): void {
-    switch (phase) {
-      case 'tick':
-        done += 1;
-        paint();
-        if (done === rows.length) {
-          phase = 'turn-to-rear';
-          wait(HOLD_MS);
-        } else {
-          wait(TICK_MS);
-        }
-        break;
-
-      case 'turn-to-rear': {
-        // Show the back: "done", and the name of the programme that comes next
-        const upcoming = sheets[(sheet + 1) % sheets.length];
-        if (nextName && upcoming) nextName.textContent = upcoming.name;
-        turn(1);
-        window.setTimeout(() => rear?.classList.add('drawn'), TURN_MS * 0.55);
-        phase = 'turn-to-front';
-        wait(TURN_MS + REAR_MS);
-        break;
-      }
-
-      case 'turn-to-front': {
-        // The front is hidden now, so the next programme can be written on it unseen
-        sheet = (sheet + 1) % sheets.length;
-        const data = sheets[sheet];
-        if (data) {
-          if (fields.name) fields.name.textContent = data.name;
-          if (fields.investment) fields.investment.textContent = data.investment;
-          if (fields.figure) fields.figure.textContent = data.figure;
-        }
-        done = 0;
-        paint();
-        turn(2);
-        phase = 'settle';
-        wait(TURN_MS);
-        break;
-      }
-
-      case 'settle':
-        // A full turn equals no turn: go back to zero without animating, ready for the next round
-        top.classList.add('snap');
-        turn(0);
-        rear?.classList.remove('drawn');
-        void top.offsetWidth;
-        top.classList.remove('snap');
-        phase = 'tick';
-        wait(TICK_MS * 0.6);
-        break;
+    if (phase === 'spin') {
+      spin();
+      phase = 'tick';
+      wait(SPIN_MS + TICK_MS * 0.5);
+      return;
+    }
+    done += 1;
+    paint();
+    if (done === rows.length) {
+      phase = 'spin';
+      wait(HOLD_MS);
+    } else {
+      wait(TICK_MS);
     }
   }
 

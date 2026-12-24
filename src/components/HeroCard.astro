@@ -1,7 +1,7 @@
 ---
 // A stack of application sheets standing in 3D. The top sheet fills itself in (the four steps get
-// ticked with the mark from the logo), then turns over to show "done" on its back and turns again
-// as the next programme. The stack leans towards the pointer. Only transforms move, so the browser
+// ticked with the mark from the logo), then lifts off the stack and spins once around: its back
+// flashes "done", and it lands as the next programme. The stack leans towards the pointer. Only transforms move, so the browser
 // never has to repaint the sheet while it turns.
 // Without JavaScript, or with reduced motion, the stack stands still with a completed sheet on top.
 import { steps } from '../data/site';
@@ -122,9 +122,8 @@ const first = sheets[0];
   .g1 { transform: translate3d(26px, 20px, -70px) rotateZ(3deg); }
   .g2 { transform: translate3d(-22px, 38px, -140px) rotateZ(-4deg); }
 
-  /* The top sheet turns around its vertical axis: --turn 0 is the front, 1 the back, 2 the front again */
-  .card { --turn: 0; position: relative; transform: rotateY(calc(var(--turn) * -180deg)); transition: transform 0.85s cubic-bezier(0.6, 0.05, 0.25, 1); will-change: transform; }
-  .card.snap { transition: none; }
+  /* The top sheet; the script spins it once around its vertical axis when a programme is done */
+  .card { position: relative; will-change: transform; }
   .face { -webkit-backface-visibility: hidden; backface-visibility: hidden; border-radius: 22px; }
 
   /* ---------- Front: the application sheet ---------- */
@@ -192,8 +191,7 @@ const first = sheets[0];
   }
   .rear svg { width: 112px; height: 112px; margin-bottom: 10px; }
   .rear rect { fill: #fff; stroke: none; }
-  .rear path { stroke-width: 3.6; stroke-dashoffset: 1; opacity: 0; }
-  .rear.drawn path { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 0.55s var(--ease); }
+  .rear path { stroke-width: 3.6; }
   .rear strong { color: #fff; font-size: 1.6rem; font-weight: 650; letter-spacing: -0.025em; }
   .rear b { color: #fff; font-weight: 600; }
 
