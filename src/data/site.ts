@@ -32,7 +32,6 @@ export const nav = [
   { href: '#oferta', label: 'Oferta' },
   { href: '#wspolpraca', label: 'Współpraca' },
   { href: '#programy', label: 'Programy' },
-  { href: '#cennik', label: 'Cennik' },
   { href: '#dla-domu', label: 'Dla domu' },
   { href: '#kontakt', label: 'Kontakt' },
 ];
@@ -100,17 +99,17 @@ export const steps = [
 
 export const stepsLead = 'Tak prowadzimy każdy wniosek, czy trafia do nas przez Twoją firmę, czy bezpośrednio od wnioskodawcy.';
 export const stepsNote =
-  'Na każdym etapie odpowiadamy na pytania, a za usługę wystawiamy fakturę. Firma może zlecać pojedyncze wnioski według cennika albo stałą obsługę w abonamencie.';
+  'Na każdym etapie odpowiadamy na pytania, a za usługę wystawiamy fakturę. Firma może zlecać pojedyncze wnioski albo stałą obsługę w abonamencie.';
 
 export const homeowners = {
   title: 'Jesteś właścicielem domu albo rolnikiem? Też pomagamy.',
   text: 'Przygotujemy, złożymy i rozliczymy Twój wniosek o dotację. Szukasz audytora albo rzetelnego wykonawcy? W tym też pomożemy.',
   points: [
-    'Pełna obsługa wniosku: od 500 zł netto',
+    'Pełna obsługa wniosku, od dokumentów do rozliczenia',
     'Gotowy wniosek z listą załączników do samodzielnego złożenia',
     'Wniosek i audyt energetyczny w jednym miejscu',
     'Pomoc przy pismach z funduszu i odwołaniach',
-    'Wzór wniosku na magazyn energii w PDF: 249 zł',
+    'Wzór wniosku na magazyn energii w PDF, do samodzielnego wypełnienia',
   ],
 };
 

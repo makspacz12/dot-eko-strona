@@ -11,8 +11,6 @@ export interface Program {
   figure: string;
   what: string;
   facts: string[];
-  /** Price of our service for this programme. */
-  service: string;
 }
 
 export const programs: Program[] = [
@@ -28,7 +26,6 @@ export const programs: Program[] = [
       'Przygotowujemy wnioski w poziomie podstawowym i podwyższonym, bez prefinansowania.',
       'Od 20 lipca 2026 r. łatwiej o dotację dla nowych właścicieli domów, a stawki na wybrane prace termomodernizacyjne wzrosły o 10%.',
     ],
-    service: 'Wniosek o dofinansowanie 600 zł netto, wniosek o płatność od 500 zł netto',
   },
   {
     id: 'moje-cieplo',
@@ -42,7 +39,6 @@ export const programs: Program[] = [
       'Nie ma kryterium dochodowego. Dom musi mieć podwyższony standard energetyczny.',
       'Liczą się koszty poniesione od 1 stycznia 2021 r. Wnioski można składać do 26 lutego 2027 r. lub do wyczerpania środków.',
     ],
-    service: 'Wniosek 500 zł netto',
   },
   {
     id: 'magazyny-energii',
@@ -56,7 +52,6 @@ export const programs: Program[] = [
       'Magazyn ciepła: do 1 000 zł. Premia: do 2 000 zł.',
       'Najpierw inwestycja, potem wniosek. Liczą się wydatki od 1 listopada 2025 r. Nabór trwa do 1 października 2027 r. lub do wyczerpania środków.',
     ],
-    service: 'Wycena po rozmowie',
   },
   {
     id: 'mikroretencja',
@@ -70,7 +65,6 @@ export const programs: Program[] = [
       'Dotacja dotyczy inwestycji już zakończonych. Liczą się koszty od 1 lipca 2024 r.',
       'Wniosek składamy elektronicznie do wojewódzkiego funduszu.',
     ],
-    service: 'Wycena po rozmowie',
   },
   {
     id: 'rolnicy',
@@ -84,7 +78,6 @@ export const programs: Program[] = [
       'Analizujemy gospodarstwo, przygotowujemy dokumentację i składamy wniosek.',
       'Ostatni nabór trwał od 5 października do 3 listopada 2026 r. Terminu kolejnego ARiMR jeszcze nie podała, dlatego warto zgłosić się wcześniej.',
     ],
-    service: 'Wycena po rozmowie',
   },
   {
     id: 'inne',
@@ -94,6 +87,5 @@ export const programs: Program[] = [
     figure: 'zapytaj',
     what: 'Grant OZE dla budynków wielorodzinnych (wspólnoty i spółdzielnie mieszkaniowe), Agroenergia, Moja Elektrownia Wiatrowa, Mój Prąd, NaszEauto oraz programy gminne i wojewódzkie.',
     facts: ['Wnioski realizujemy w trakcie trwania naborów.', 'Zadzwoń, a powiemy od razu, czy na daną inwestycję jest dofinansowanie.'],
-    service: 'Od 500 zł netto, zależnie od programu',
   },
 ];

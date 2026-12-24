@@ -52,8 +52,8 @@ Teksty są w plikach danych, nie w komponentach:
 | Plik | Co zawiera |
 | --- | --- |
 | `src/data/site.ts` | dane firmy, kontakt, menu, nagłówek, liczby, oferta, kroki współpracy, część dla właścicieli domów, blok o właścicielce, obszar działania (wiersz w kontakcie), tytuł i opis dla wyszukiwarek |
-| `src/data/programs.ts` | programy dotacyjne: kwoty, warunki, terminy, ceny usług |
-| `src/data/content.ts` | pakiety dla firm, cennik, opinie, częste pytania |
+| `src/data/programs.ts` | programy dotacyjne: kwoty, warunki, terminy |
+| `src/data/content.ts` | formy współpracy, opinie, częste pytania |
 
 Komponenty są w `src/components/`, style wspólne w `src/styles/global.css`.
 Funkcja `pl()` z `src/lib/typo.ts` pilnuje polskiej typografii (spójniki nie zostają na końcu linii).
@@ -61,7 +61,7 @@ Funkcja `pl()` z `src/lib/typo.ts` pilnuje polskiej typografii (spójniki nie zo
 ## Wyszukiwarki i asystenci AI
 
 - Strona jest widoczna dla wyszukiwarek (bez `noindex`). Tytuł i opis są w `seo` w `src/data/site.ts`.
-- W nagłówku są dane strukturalne schema.org (firma, cennik, częste pytania), adres kanoniczny i obrazek do podglądu linku (`public/og.jpg`).
+- W nagłówku są dane strukturalne schema.org (firma, oferta, częste pytania), adres kanoniczny i obrazek do podglądu linku (`public/og.jpg`).
 - Generowane pliki: `sitemap.xml`, `robots.txt`, `llms.txt` (opis firmy dla asystentów AI), `kontakt.vcf` (wizytówka do telefonu), `manifest.webmanifest`.
 - `robots.txt` działa tylko w katalogu głównym domeny, czyli dopiero po przeniesieniu strony na własną domenę.
 - `AGENTS.md` to instrukcja dla agentów AI, które edytują to repozytorium.
@@ -85,8 +85,7 @@ w kroku budowania albo zmień wartości domyślne w `astro.config.mjs`.
 
 - **Dane spółki**: nazwa, adres, KRS, NIP, REGON, sąd rejestrowy i kapitał zgadzają się z odpisem aktualnym
   z Krajowego Rejestru Sądowego (KRS 0001177134, stan na 3 grudnia 2026 r.).
-- **Cennik**: ceny zgadzają się z grafiką „Cennik usług 2026”, którą firma opublikowała na Facebooku 3 stycznia 2026 r.
-  Późniejsze wpisy nie podają innych cen.
+- **Ceny usług**: celowo nie ma ich na stronie. Klient dostaje wycenę po rozmowie.
 - **Kroki współpracy**: powtarzają opis pracy z postów firmy (omówienie warunków, dokumenty, wniosek, rozliczenie).
 - **Opinie**: fragmenty dziewięciu publicznych rekomendacji z Facebooka, podpisane imieniem i nazwiskiem autora,
   tak jak pokazuje je Facebook. Dziesiąta rekomendacja nie jest widoczna publicznie. Opinię usuwa się w `src/data/content.ts`.

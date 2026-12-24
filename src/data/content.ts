@@ -1,35 +1,36 @@
-// Price list, customer reviews and frequently asked questions.
+// Ways to work together, customer reviews and frequently asked questions.
+// The site shows no prices of the company's own services, on purpose. Do not add them back.
 
-/** The two offers for companies, shown as large cards above the price list. */
+/** The two offers for companies, shown as large cards. */
 export const businessPlans = [
   {
-    name: 'Abonament miesięczny',
-    price: '6000 zł',
-    unit: 'netto miesięcznie',
-    text: 'Stała obsługa dotacji dla Twoich klientów i bieżące wsparcie zespołu.',
+    name: 'Stała obsługa w abonamencie',
+    text: 'Prowadzimy dotacje Twoich klientów na bieżąco i wspieramy Twój zespół.',
+    points: ['Wnioski o dofinansowanie i o płatność', 'Pomoc handlowcom w rozmowach o dotacji', 'Pisma i wyjaśnienia dla funduszy'],
   },
   {
     name: 'Szkolenie Premium',
-    price: '4500 zł',
-    unit: 'netto',
     text: 'Szkolenie z dotacji dla Twojego zespołu. Program układamy pod potrzeby firmy.',
+    points: [],
   },
 ];
 
-export const priceGroups = [
-  {
-    title: 'Pojedyncze wnioski',
-    items: [
-      { name: 'Czyste Powietrze, wniosek o dofinansowanie', price: '600 zł' },
-      { name: 'Czyste Powietrze, wniosek o płatność', price: 'od 500 zł' },
-      { name: 'Moje Ciepło', price: '500 zł' },
-      { name: 'Mój Prąd', price: '500 zł' },
-      { name: 'Moja Elektrownia Wiatrowa', price: '500 zł' },
-      { name: 'Agroenergia', price: '1000 zł' },
-      { name: 'Grant OZE', price: '1500 zł' },
-    ],
-  },
-];
+/** Applications that can be ordered one by one. */
+export const singleApplications = {
+  title: 'Pojedyncze wnioski',
+  items: [
+    'Czyste Powietrze, wniosek o dofinansowanie',
+    'Czyste Powietrze, wniosek o płatność',
+    'Moje Ciepło',
+    'Przydomowe Magazyny Energii',
+    'Mikroretencja',
+    'Moja Elektrownia Wiatrowa',
+    'Mój Prąd',
+    'Agroenergia',
+    'Grant OZE',
+  ],
+  note: 'Wnioski przygotowujemy w czasie trwania naborów. Nie ma tu Twojego programu? Zadzwoń, sprawdzimy.',
+};
 
 // Excerpts from the public recommendations on the company's Facebook page,
 // signed with the authors' names exactly as Facebook shows them. Full texts stay on Facebook.
@@ -52,7 +53,7 @@ export const faq = [
   },
   {
     q: 'Ile kosztuje współpraca?',
-    a: 'Stała współpraca w abonamencie kosztuje 6000 zł netto miesięcznie. Pojedyncze wnioski rozliczamy według cennika, od 500 zł netto.',
+    a: 'To zależy od programu i zakresu pracy. Możesz zlecić pojedynczy wniosek albo stałą obsługę w abonamencie. Zadzwoń lub napisz, a przygotujemy wycenę.',
   },
   {
     q: 'Czy szkolenie dla zespołu można dofinansować?',

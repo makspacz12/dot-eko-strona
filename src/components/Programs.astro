@@ -8,7 +8,7 @@ import { pl } from '../lib/typo';
   <div class="wrap">
     <div class="section-head">
       <h2>Programy, które obsługujemy</h2>
-      <p class="lead">{pl('Kliknij wiersz, żeby zobaczyć warunki programu i cenę naszej usługi.')}</p>
+      <p class="lead">{pl('Kliknij wiersz, żeby zobaczyć warunki programu.')}</p>
     </div>
 
     <div class="table">
@@ -34,10 +34,6 @@ import { pl } from '../lib/typo';
                   <li>{pl(fact)}</li>
                 ))}
               </ul>
-              <p class="service">
-                <span>Nasza usługa</span>
-                {pl(p.service)}
-              </p>
             </div>
           </details>
         ))
@@ -77,8 +73,6 @@ import { pl } from '../lib/typo';
   .body ul { display: grid; gap: 10px; margin-top: 16px; }
   .body li { position: relative; padding-left: 24px; }
   .body li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 11px; height: 2px; background: var(--pen); }
-  .body .service { margin-top: 20px; color: var(--ink); font-weight: 650; }
-  .service span { display: block; font-size: 0.86rem; font-weight: 500; color: var(--ink-soft); }
   .note { margin-top: 24px; font-size: 0.95rem; color: var(--ink-soft); max-width: 50em; }
 
   @media (max-width: 760px) {

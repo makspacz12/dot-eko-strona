@@ -6,8 +6,8 @@ The page is in Polish. Read this file before changing anything.
 ## Where things live
 
 - `src/data/site.ts`: company data, contact, hero, offer, process steps, owner block, service area, SEO title and description.
-- `src/data/programs.ts`: subsidy programmes (amounts, dates, prices of the service).
-- `src/data/content.ts`: price list, customer recommendations, FAQ.
+- `src/data/programs.ts`: subsidy programmes (amounts and dates).
+- `src/data/content.ts`: ways to work together, customer recommendations, FAQ. The site shows no prices of the company's services; do not add them.
 - `src/components/*.astro`: one component per section, styles scoped to the component.
 - `src/lib/schema.ts`: schema.org data, built from the data files.
 - `src/lib/animations/`: the saved animations of the hero deck (`carousel.ts`, `riffle.ts`), chosen by `heroAnimation` in `src/data/site.ts`

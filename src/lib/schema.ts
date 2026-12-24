@@ -1,8 +1,6 @@
 // Structured data (schema.org) for search engines. Everything here repeats what the page shows.
 import { company, contact, offer, owner, seo } from '../data/site';
-import { businessPlans, faq, priceGroups } from '../data/content';
-
-const price = (text: string): string => text.replace(/[^\d]/g, '');
+import { businessPlans, faq, singleApplications } from '../data/content';
 
 export function buildSchema(url: string, image: string): object {
   const [postalCode = '', ...town] = company.city.split(' ');
@@ -31,15 +29,11 @@ export function buildSchema(url: string, image: string): object {
     knowsAbout: ['Czyste Powietrze', 'Moje Ciepło', 'Przydomowe Magazyny Energii', 'Mikroretencja', 'Grant OZE', 'Agroenergia', 'dotacje na pompy ciepła', 'dotacje na fotowoltaikę i magazyny energii'],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
-      name: 'Cennik 2026',
+      name: 'Oferta',
       itemListElement: [
         ...offer.map((o) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: o.title, description: o.text } })),
-        ...[...businessPlans.map((p) => ({ name: p.name, price: p.price })), ...priceGroups.flatMap((g) => g.items)].map((i) => ({
-          '@type': 'Offer',
-          name: i.name,
-          price: price(i.price),
-          priceCurrency: 'PLN',
-        })),
+        ...businessPlans.map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.name, description: p.text } })),
+        ...singleApplications.items.map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: `Wniosek: ${name}` } })),
       ],
     },
   };

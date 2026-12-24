@@ -3,7 +3,7 @@
 import type { APIRoute } from 'astro';
 import { company, contact, offer, owner, rulesNote, steps } from '../data/site';
 import { programs } from '../data/programs';
-import { businessPlans, faq, priceGroups } from '../data/content';
+import { businessPlans, faq, singleApplications } from '../data/content';
 import { siteUrl } from '../lib/urls';
 
 export const GET: APIRoute = ({ site }) => {
@@ -41,13 +41,12 @@ export const GET: APIRoute = ({ site }) => {
       `- Dotacja: ${p.figure}`,
       `- Na co: ${p.what}`,
       ...p.facts.map((f) => `- ${f}`),
-      `- Cena usługi Dot-Eko: ${p.service}`,
       '',
     ]),
-    '## Cennik 2026 (ceny netto, usługi zwolnione z VAT)',
+    '## Co można zamówić (wycena po rozmowie)',
     '',
-    ...businessPlans.map((p) => `- ${p.name}: ${p.price} ${p.unit}. ${p.text}`),
-    ...priceGroups.flatMap((g) => g.items.map((i) => `- ${i.name}: ${i.price}`)),
+    ...businessPlans.map((p) => `- ${p.name}: ${p.text}`),
+    `- ${singleApplications.title}: ${singleApplications.items.join('; ')}`,
     '',
     '## Obszar działania',
     '',
@@ -58,7 +57,7 @@ export const GET: APIRoute = ({ site }) => {
     ...faq.flatMap((f) => [`### ${f.q}`, '', f.a, '']),
     '## Strony',
     '',
-    `- [Strona główna](${siteUrl(site)}): oferta, programy, cennik, opinie i kontakt`,
+    `- [Strona główna](${siteUrl(site)}): oferta, programy, opinie i kontakt`,
     `- [Wizytówka do zapisania w telefonie](${siteUrl(site, 'kontakt.vcf')})`,
     '',
     `Właścicielka o sobie: ${owner.paragraphs[0]}`,
