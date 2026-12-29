@@ -26,14 +26,14 @@ export function buildSchema(url: string, image: string): object {
     },
     areaServed: { '@type': 'Country', name: 'Polska' },
     sameAs: [contact.facebook],
-    knowsAbout: ['Czyste Powietrze', 'Moje Ciepło', 'Przydomowe Magazyny Energii', 'Mikroretencja', 'Grant OZE', 'Agroenergia', 'dotacje na pompy ciepła', 'dotacje na fotowoltaikę i magazyny energii'],
+    knowsAbout: ['Czyste Powietrze', 'Moje Ciepło', 'Przydomowe Magazyny Energii', 'Mikroretencja', 'Poprawa efektywności energetycznej budynków edukacyjnych', 'dotacje na pompy ciepła', 'dotacje na fotowoltaikę i magazyny energii'],
     hasOfferCatalog: {
       '@type': 'OfferCatalog',
       name: 'Oferta',
       itemListElement: [
         ...offer.map((o) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: o.title, description: o.text } })),
         ...businessPlans.map((p) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: p.name, description: p.text } })),
-        ...singleApplications.items.map((name) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: `Wniosek: ${name}` } })),
+        ...singleApplications.items.map(({ name }) => ({ '@type': 'Offer', itemOffered: { '@type': 'Service', name: `Wniosek: ${name}` } })),
       ],
     },
   };

@@ -6,7 +6,7 @@ export const businessPlans = [
   {
     name: 'Stała obsługa w abonamencie',
     text: 'Prowadzimy dotacje Twoich klientów na bieżąco i wspieramy Twój zespół.',
-    points: ['Wnioski o dofinansowanie i o płatność', 'Pomoc handlowcom w rozmowach o dotacji', 'Pisma i wyjaśnienia dla funduszy'],
+    points: ['Wnioski o dofinansowanie i rozliczenie dotacji', 'Pomoc handlowcom w rozmowach o dotacji', 'Pisma i wyjaśnienia dla funduszy'],
   },
   {
     name: 'Szkolenie Premium',
@@ -19,17 +19,14 @@ export const businessPlans = [
 export const singleApplications = {
   title: 'Pojedyncze wnioski',
   items: [
-    'Czyste Powietrze, wniosek o dofinansowanie',
-    'Czyste Powietrze, wniosek o płatność',
-    'Moje Ciepło',
-    'Przydomowe Magazyny Energii',
-    'Mikroretencja',
-    'Moja Elektrownia Wiatrowa',
-    'Mój Prąd',
-    'Agroenergia',
-    'Grant OZE',
+    { name: 'Czyste Powietrze, wniosek o dofinansowanie', detail: '' },
+    { name: 'Czyste Powietrze, wniosek o płatność', detail: 'rozliczenie dotacji po inwestycji' },
+    { name: 'Moje Ciepło', detail: 'nabór tylko do 26 lutego 2027 r.' },
+    { name: 'Przydomowe Magazyny Energii', detail: '' },
+    { name: 'Mikroretencja', detail: '' },
+    { name: 'Poprawa efektywności energetycznej budynków edukacyjnych', detail: 'nowy program, nabór od 11 stycznia 2027 r.' },
   ],
-  note: 'Wnioski przygotowujemy w czasie trwania naborów. Nie ma tu Twojego programu? Zadzwoń, sprawdzimy.',
+  note: 'Dwa osobne wnioski składa się tylko w programie Czyste Powietrze. W Moim Cieple, magazynach energii i mikroretencji jeden wniosek obejmuje dofinansowanie i płatność.',
 };
 
 // Excerpts from the public recommendations on the company's Facebook page,
@@ -37,7 +34,6 @@ export const singleApplications = {
 export const reviews = [
   { quote: 'Wniosek o dofinansowanie przygotowany w ciągu 2 dni. Wszystkie kwestie wyjaśnione.', author: 'Kamil Stańko' },
   { quote: 'Profesjonalna pomoc na każdym kroku przy wypełnianym wniosku, super kontakt.', author: 'Marcin Kumor' },
-  { quote: 'Mega fachowo, szybko i profesjonalnie! Polecamy! Współpraca to przyjemność.', author: 'Jarosław Komorowski' },
   { quote: 'Bardzo szybki i rzetelny kontakt mailowy jak i telefoniczny.', author: 'Krzysztof Filipek' },
   { quote: 'Fachowa i rzetelna obsługa. Profesjonalne podejście oraz świetny kontakt!', author: 'Ania Kapuścińska' },
   { quote: 'Fachowa i rzetelna obsługa. Bardzo profesjonalne podejście. Polecam.', author: 'Magdalena Wiśniewska' },

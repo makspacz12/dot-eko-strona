@@ -12,7 +12,13 @@ import { pl } from '../lib/typo';
 // Programmes with an open call and a named subsidy; the deck cycles through them
 const sheets = programs
   .filter((p) => ['czyste-powietrze', 'moje-cieplo', 'magazyny-energii', 'mikroretencja'].includes(p.id))
-  .map((p) => ({ name: p.name, investment: p.investment, figure: p.figure }));
+  .map((p) => ({
+    name: p.name,
+    investment: p.investment,
+    figure: p.figure,
+    // Only Czyste Powietrze has a separate payment application; elsewhere one application covers both
+    steps: steps.map((s, i) => (i === steps.length - 1 && p.id !== 'czyste-powietrze' ? 'Pilnujemy wypłaty dotacji' : s.title)),
+  }));
 
 // All sheets, in the order the riffle needs: with two blank forms in between, it brings the four
 // programmes to the top one after another. `slot` is the place in the deck at the start.
@@ -41,13 +47,13 @@ const deck = riffled.map((n, i) => ({ sheet: n === null ? undefined : sheets[n],
               </p>
             </div>
             <ol>
-              {steps.map((step) => (
+              {sheet.steps.map((step) => (
                 <li>
                   <svg viewBox="0 0 34 34" aria-hidden="true">
                     <rect x="2" y="2" width="30" height="30" rx="6" />
                     <path d="M8.5 17.8c2.6 2.1 4.2 4.1 5.7 6.9 3.4-7.5 7.1-12.3 12.6-17" pathLength="1" />
                   </svg>
-                  <span>{pl(step.title)}</span>
+                  <span>{pl(step)}</span>
                 </li>
               ))}
             </ol>

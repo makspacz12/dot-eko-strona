@@ -64,7 +64,7 @@ export const offer = [
   {
     icon: 'coins',
     title: 'Rozliczenie dotacji',
-    text: 'Przygotowujemy wniosek o płatność z listą załączników i pilnujemy sprawy aż do wypłaty.',
+    text: 'W programie Czyste Powietrze przygotowujemy też wniosek o płatność z listą załączników. W każdym programie pilnujemy sprawy aż do wypłaty.',
   },
   {
     icon: 'home',
@@ -94,7 +94,7 @@ export const steps = [
   { title: 'Omawiamy warunki dotacji', text: 'Ustalamy program i poziom dofinansowania, z którego może skorzystać klient.' },
   { title: 'Kompletujemy dokumenty', text: 'Doradzamy, jakie dokumenty są potrzebne do wniosku, i sprawdzamy je.' },
   { title: 'Składamy wniosek', text: 'Wypełniamy wniosek o dofinansowanie, przygotowujemy komplet załączników i składamy go.' },
-  { title: 'Rozliczamy dotację', text: 'Po inwestycji przygotowujemy wniosek o płatność z listą wymaganych załączników.' },
+  { title: 'Rozliczamy dotację', text: 'W Czystym Powietrzu składamy po inwestycji wniosek o płatność. W Moim Cieple, magazynach energii i mikroretencji wystarcza jeden wniosek.' },
 ];
 
 export const stepsLead = 'Tak prowadzimy każdy wniosek, czy trafia do nas przez Twoją firmę, czy bezpośrednio od wnioskodawcy.';

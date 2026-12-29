@@ -87,8 +87,8 @@ w kroku budowania albo zmień wartości domyślne w `astro.config.mjs`.
   z Krajowego Rejestru Sądowego (KRS 0001177134, stan na 3 grudnia 2026 r.).
 - **Ceny usług**: celowo nie ma ich na stronie. Klient dostaje wycenę po rozmowie.
 - **Kroki współpracy**: powtarzają opis pracy z postów firmy (omówienie warunków, dokumenty, wniosek, rozliczenie).
-- **Opinie**: fragmenty dziewięciu publicznych rekomendacji z Facebooka, podpisane imieniem i nazwiskiem autora,
-  tak jak pokazuje je Facebook. Dziesiąta rekomendacja nie jest widoczna publicznie. Opinię usuwa się w `src/data/content.ts`.
+- **Opinie**: fragmenty ośmiu publicznych rekomendacji z Facebooka, podpisane imieniem i nazwiskiem autora,
+  tak jak pokazuje je Facebook. Jedną usunięto na prośbę właścicielki, jedna nie jest widoczna publicznie. Opinię usuwa się w `src/data/content.ts`.
 - **Liczby**: 6,2 tys. obserwujących i 10 rekomendacji (100% poleceń) według strony na Facebooku.
 
 ## Przed publikacją pod własną domeną

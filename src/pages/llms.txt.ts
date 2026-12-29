@@ -46,7 +46,7 @@ export const GET: APIRoute = ({ site }) => {
     '## Co można zamówić (wycena po rozmowie)',
     '',
     ...businessPlans.map((p) => `- ${p.name}: ${p.text}`),
-    `- ${singleApplications.title}: ${singleApplications.items.join('; ')}`,
+    `- ${singleApplications.title}: ${singleApplications.items.map((i) => (i.detail ? `${i.name} (${i.detail})` : i.name)).join('; ')}. ${singleApplications.note}`,
     '',
     '## Obszar działania',
     '',
