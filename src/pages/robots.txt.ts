@@ -2,7 +2,7 @@
 // Note: crawlers read robots.txt only from the root of a host, so this file
 // takes effect once the site runs on its own domain (SITE_BASE="/").
 import type { APIRoute } from 'astro';
-import { siteUrl } from '../lib/urls';
+import { canonicalUrl } from '../lib/urls';
 
 export const GET: APIRoute = ({ site }) => {
   const body = [
@@ -10,12 +10,12 @@ export const GET: APIRoute = ({ site }) => {
     'Allow: /',
     '',
     '# AI search and assistant crawlers, named so the permission is explicit',
-    ...['OAI-SearchBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'Claude-SearchBot', 'PerplexityBot', 'Google-Extended', 'Bingbot'].flatMap((bot) => [
+    ...['OAI-SearchBot', 'OAI-AdsBot', 'ChatGPT-User', 'GPTBot', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Bingbot'].flatMap((bot) => [
       `User-agent: ${bot}`,
       'Allow: /',
       '',
     ]),
-    `Sitemap: ${siteUrl(site, 'sitemap.xml')}`,
+    `Sitemap: ${canonicalUrl(site, 'sitemap.xml')}`,
     '',
   ];
   return new Response(body.join('\n'), { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });

@@ -1,6 +1,6 @@
-# Dot-Eko, strona główna
+# Dot-Eko, strona firmowa
 
-Strona główna dla Dot-Eko Sp. z o.o. (wnioski o eko dotacje, Starachowice), skierowana przede wszystkim
+Strona główna i sześć podstron dla Dot-Eko Sp. z o.o. (wnioski o eko dotacje, Starachowice), skierowana przede wszystkim
 do firm instalacyjnych, z osobną częścią dla właścicieli domów. Wersja robocza do akceptacji przez właścicielkę firmy.
 
 Podgląd: https://makspacz12.github.io/dot-eko-strona/
@@ -54,32 +54,49 @@ Teksty są w plikach danych, nie w komponentach:
 | `src/data/site.ts` | dane firmy, kontakt, menu, nagłówek, liczby, oferta, kroki współpracy, część dla właścicieli domów, blok o właścicielce, obszar działania (wiersz w kontakcie), tytuł i opis dla wyszukiwarek |
 | `src/data/programs.ts` | programy dotacyjne: kwoty, warunki, terminy |
 | `src/data/content.ts` | formy współpracy, opinie, częste pytania |
+| `src/data/pages.ts` | podstrony programów i podstrona dla firm instalacyjnych, data ostatniego sprawdzenia faktów |
 
 Komponenty są w `src/components/`, style wspólne w `src/styles/global.css`.
 Funkcja `pl()` z `src/lib/typo.ts` pilnuje polskiej typografii (spójniki nie zostają na końcu linii).
 
 ## Wyszukiwarki i asystenci AI
 
-- Strona jest widoczna dla wyszukiwarek (bez `noindex`). Tytuł i opis są w `seo` w `src/data/site.ts`.
-- W nagłówku są dane strukturalne schema.org (firma, oferta, częste pytania), adres kanoniczny i obrazek do podglądu linku (`public/og.jpg`).
-- Generowane pliki: `sitemap.xml`, `robots.txt`, `llms.txt` (opis firmy dla asystentów AI), `kontakt.vcf` (wizytówka do telefonu), `manifest.webmanifest`.
-- `robots.txt` działa tylko w katalogu głównym domeny, czyli dopiero po przeniesieniu strony na własną domenę.
-- `AGENTS.md` to instrukcja dla agentów AI, które edytują to repozytorium.
+- Każdy program ma własną podstronę z odpowiedzią na początku, tabelą faktów, pytaniami i źródłami. Nie dodawaj podstron, które różnią się tylko nazwą miasta: Google uznaje je za spam.
+- Dane strukturalne schema.org: firma, usługi, okruszki, pytania. Google od maja 2026 r. nie pokazuje już pytań w wynikach, ale oznaczenie nie szkodzi.
+- `llms.txt` (spis), `llms-full.txt` (całość) i `index.md` przy każdej stronie to wersje dla agentów AI. Na Apache agent, który prosi o `text/markdown`, dostaje ją pod zwykłym adresem. Google tych plików nie używa.
+- `robots.txt` wpuszcza roboty Google, Bing, OpenAI (także reklamowego), Anthropic i Perplexity. Działa tylko na własnej domenie.
+- `tools/indexnow.mjs` zgłasza zmiany do Binga. Plik z kluczem w `public/` musi zostać na serwerze.
+- Po każdym sprawdzeniu faktów zmień datę `checkedOn` w `src/data/pages.ts`. Trafia na strony i do mapy witryny.
 
-Do zrobienia ręcznie, bo wymaga kont właścicielki:
+## Wdrożenie na home.pl
 
-1. Własna domena (np. z nazwą firmy) i ustawienie `SITE_URL` oraz `SITE_BASE`.
-2. Zgłoszenie strony i mapy witryny w Google Search Console oraz Bing Webmaster Tools (z indeksu Binga korzysta wyszukiwanie w ChatGPT).
-3. Profil Firmy w Google z tym samym adresem i telefonem. Dla zapytań lokalnych (Starachowice, Ostrowiec) to ważniejsze niż sama strona.
+Raz, w panelu home.pl: włącz certyfikat SSL dla domeny i sprawdź, na który katalog ona wskazuje. Bez certyfikatu przekierowanie na https pokaże błąd.
+
+**Automatycznie z GitHuba.** W repozytorium: Settings, Secrets and variables, Actions.
+
+- Variables: `SITE_URL` (np. `https://example.pl`, bez www) i `FTP_DIR` (katalog domeny, np. `/`).
+- Secrets: `FTP_HOST`, `FTP_USER`, `FTP_PASSWORD`.
+
+Potem Actions, "Deploy to home.pl", Run workflow. Od tej chwili każdy push do `main` aktualizuje serwer i zgłasza zmiany do Binga. Kopia na GitHub Pages zacznie wskazywać wyszukiwarkom domenę na home.pl.
+
+**Ręcznie.**
+
+```bash
+SITE_URL=https://example.pl SITE_BASE=/ npm run build
+```
+
+Wgraj całą zawartość `dist/` przez WebFTP albo FTP, razem z ukrytym plikiem `.htaccess`. Potem `node tools/indexnow.mjs https://example.pl`.
+
+Po wdrożeniu, na kontach właścicielki:
+
+1. Google Search Console: dodać domenę, wysłać `sitemap.xml`, sprawdzić, czy strona jest włączona w funkcjach AI.
+2. Bing Webmaster Tools: to samo, można zaimportować z Search Console.
+3. Profil Firmy w Google z tą samą nazwą, adresem i telefonem co na stronie.
 4. Link do strony w profilu na Facebooku.
 
-## Wdrożenie
+## Wdrożenie na GitHub Pages
 
-Workflow `.github/workflows/deploy.yml` wdraża stronę na GitHub Pages.
-W ustawieniach repozytorium (Settings, Pages) źródłem musi być **GitHub Actions**.
-
-Przy własnej domenie ustaw zmienne `SITE_URL` (np. `https://example.pl`) i `SITE_BASE` (`/`)
-w kroku budowania albo zmień wartości domyślne w `astro.config.mjs`.
+Workflow `.github/workflows/deploy.yml`. W ustawieniach repozytorium (Settings, Pages) źródłem musi być **GitHub Actions**.
 
 ## Co zostało sprawdzone (24 grudnia 2026 r.)
 

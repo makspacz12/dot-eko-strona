@@ -1,0 +1,56 @@
+# Apache configuration for home.pl. Upload together with the rest of the files (the name starts with a dot).
+
+ErrorDocument 404 /404.html
+DirectoryIndex index.html
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # One address only: https, without www. Needs an active SSL certificate for the domain.
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+  RewriteCond %{HTTPS} !=on
+  RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+
+  # /index.html and / are the same page
+  RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html[\s?] [NC]
+  RewriteRule ^ /%1 [R=301,L]
+
+  # AI agents that ask for Markdown get the Markdown version under the same address
+  RewriteCond %{HTTP_ACCEPT} text/markdown [NC]
+  RewriteCond %{REQUEST_FILENAME}/index.md -f
+  RewriteRule ^(.*?)/?$ $1/index.md [L]
+</IfModule>
+
+<IfModule mod_mime.c>
+  AddType text/markdown .md
+  AddType text/vcard .vcf
+  AddType application/manifest+json .webmanifest
+  AddType font/woff2 .woff2
+  AddType image/webp .webp
+  AddCharset utf-8 .html .txt .md .xml .vcf .webmanifest
+</IfModule>
+
+<IfModule mod_deflate.c>
+  AddOutputFilterByType DEFLATE text/html text/plain text/markdown text/css application/javascript text/javascript application/xml application/manifest+json image/svg+xml
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header set X-Content-Type-Options "nosniff"
+  Header set Referrer-Policy "strict-origin-when-cross-origin"
+  <FilesMatch "\.(html|txt|xml|md|vcf|webmanifest)$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "^index\.(html|md)$">
+    Header append Vary "Accept"
+    Header set Link "</llms.txt>; rel=\"alternate\"; type=\"text/plain\", </sitemap.xml>; rel=\"sitemap\""
+  </FilesMatch>
+  # Markdown copies repeat the pages, so they stay out of search results; assistants can still read them
+  <FilesMatch "\.md$|^llms(-full)?\.txt$">
+    Header set X-Robots-Tag "noindex"
+  </FilesMatch>
+  # Files with a fingerprint in the name never change
+  <FilesMatch "\.(woff2|webp|js|css)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+</IfModule>

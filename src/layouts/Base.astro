@@ -5,18 +5,22 @@ import hankenExt from '../assets/fonts/hanken-grotesk-latin-ext-wght-normal.woff
 import clouds from '../assets/clouds.webp';
 import { company } from '../data/site';
 import { buildSchema } from '../lib/schema';
-import { siteUrl } from '../lib/urls';
+import type { Page } from '../data/pages';
+import { base, canonicalUrl } from '../lib/urls';
 
 interface Props {
   title: string;
   description: string;
   /** Set to keep a draft page out of search engines. */
   noindex?: boolean;
+  /** Set on subpages. */
+  page?: Page;
 }
-const { title, description, noindex = false } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/?$/, '/');
-const url = siteUrl(Astro.site);
-const image = siteUrl(Astro.site, 'og.jpg');
+const { title, description, noindex = false, page } = Astro.props;
+const path = page ? `${page.slug}/` : '';
+const home = canonicalUrl(Astro.site);
+const url = canonicalUrl(Astro.site, path);
+const image = canonicalUrl(Astro.site, 'og.jpg');
 ---
 
 <!doctype html>
@@ -27,7 +31,7 @@ const image = siteUrl(Astro.site, 'og.jpg');
     <title>{title}</title>
     <meta name="description" content={description} />
     {noindex && <meta name="robots" content="noindex" />}
-    <link rel="canonical" href={url} />
+    {!noindex && <link rel="canonical" href={url} />}
     <meta name="theme-color" content="#b9d5f1" />
     <meta name="format-detection" content="telephone=no" />
 
@@ -46,16 +50,17 @@ const image = siteUrl(Astro.site, 'og.jpg');
     <link rel="icon" type="image/svg+xml" href={`${base}favicon.svg`} />
     <link rel="apple-touch-icon" href={`${base}apple-touch-icon.png`} />
     <link rel="manifest" href={`${base}manifest.webmanifest`} />
-    <!-- Plain-text summary of the page for AI assistants -->
+    <!-- The same content for AI assistants and agents: this page as Markdown, and an index of the site -->
+    {!noindex && <link rel="alternate" type="text/markdown" href={`${base}${path}index.md`} />}
     <link rel="alternate" type="text/plain" title="llms.txt" href={`${base}llms.txt`} />
 
     <!-- The two font files every first paint needs -->
     <link rel="preload" as="font" type="font/woff2" href={hanken} crossorigin />
     <link rel="preload" as="font" type="font/woff2" href={hankenExt} crossorigin />
-    <!-- The sky texture is the largest element of the first screen -->
-    <link rel="preload" as="image" type="image/webp" href={clouds.src} fetchpriority="high" />
+    <!-- The sky texture is the largest element of the first screen of the home page -->
+    {!page && !noindex && <link rel="preload" as="image" type="image/webp" href={clouds.src} fetchpriority="high" />}
 
-    <script type="application/ld+json" set:html={JSON.stringify(buildSchema(url, image))} />
+    {!noindex && <script type="application/ld+json" set:html={JSON.stringify(buildSchema(home, image, page))} />}
   </head>
   <body>
     <slot />

@@ -1,19 +1,26 @@
 ---
 import clouds from '../assets/clouds.webp';
 import { company, contact } from '../data/site';
+import { pages } from '../data/pages';
 import { pl } from '../lib/typo';
+import { base } from '../lib/urls';
+
+interface Props {
+  title?: string;
+}
+const { title = 'Porozmawiajmy o dotacjach dla Twoich klientów.' } = Astro.props;
 ---
 
 <section class="contact" id="kontakt">
   <div class="dusk" aria-hidden="true" style={`--clouds:url(${clouds.src})`}></div>
   <div class="wrap grid">
     <div>
-      <h2>{pl('Porozmawiajmy o dotacjach dla Twoich klientów.')}</h2>
+      <h2>{pl(title)}</h2>
       <a class="phone" href={`tel:${contact.tel}`}>{contact.phone}</a>
       <div>
         <a class="btn" href={contact.whatsapp} rel="noopener">Napisz na WhatsApp</a>
         <a class="btn" href={contact.facebook} rel="noopener">Strona na Facebooku</a>
-        <a class="btn" href={`${import.meta.env.BASE_URL.replace(/\/?$/, '/')}kontakt.vcf`} download="Dot-Eko.vcf">Zapisz kontakt w telefonie</a>
+        <a class="btn" href={`${base}kontakt.vcf`} download="Dot-Eko.vcf">Zapisz kontakt w telefonie</a>
       </div>
     </div>
     <dl>
@@ -50,7 +57,11 @@ import { pl } from '../lib/typo';
 </section>
 
 <footer>
-  <div class="wrap">
+  <nav class="wrap links" aria-label="Programy i usługi">
+    <a href={base}>Strona główna</a>
+    {pages.map((p) => <a href={`${base}${p.slug}/`}>{p.label}</a>)}
+  </nav>
+  <div class="wrap legal">
     <p>{pl('Dot-Eko nie jest instytucją publiczną i nie przyznaje dotacji. Informacje o programach: stan na grudzień 2026 r.')}</p>
     <p>{pl(`© 2026 ${company.legalName} Rejestr: ${company.court}. Kapitał zakładowy ${company.capital}.`)}</p>
   </div>
@@ -94,7 +105,9 @@ import { pl } from '../lib/typo';
   dd a:hover { border-bottom-color: #fff; }
 
   footer { background: #14223a; color: #b9c6d6; font-size: 0.9rem; border-top: 1px solid rgba(255, 255, 255, 0.2); }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 10px 40px; justify-content: space-between; padding-block: 24px; }
+  .links { display: flex; flex-wrap: wrap; gap: 0 26px; padding-top: 18px; }
+  .links a { padding-block: 10px; color: #fff; text-underline-offset: 3px; }
+  .legal { display: flex; flex-wrap: wrap; gap: 10px 40px; justify-content: space-between; padding-block: 24px; }
   footer p { max-width: 46em; }
 
   @media (max-width: 1020px) {

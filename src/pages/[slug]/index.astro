@@ -1,0 +1,96 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Nav from '../../components/Nav.astro';
+import Contact from '../../components/Contact.astro';
+import Icon from '../../components/Icon.astro';
+import { contact } from '../../data/site';
+import { checkedOn, pages, type Page } from '../../data/pages';
+import { pl } from '../../lib/typo';
+import { base } from '../../lib/urls';
+
+export const getStaticPaths = (() => pages.map((page) => ({ params: { slug: page.slug }, props: { page } }))) satisfies GetStaticPaths;
+interface Props {
+  page: Page;
+}
+const { page } = Astro.props;
+const business = page.slug === 'dla-firm-instalacyjnych';
+const email = business || page.slug === 'termomodernizacja-szkol' ? contact.emailBusiness : contact.emailPrivate;
+---
+
+<Base title={page.title} description={page.description} page={page}>
+  <Nav home={false} />
+  <main>
+    <header class="top">
+      <div class="wrap">
+        <nav class="crumbs" aria-label="Ścieżka">
+          <a href={base}>Dot-Eko</a><span aria-hidden="true">/</span><span aria-current="page">{page.label}</span>
+        </nav>
+        <h1>{pl(page.h1)}</h1>
+        <p class="answer">{pl(page.answer)}</p>
+        <div class="cta">
+          <a class="btn btn-solid" href={`tel:${contact.tel}`}><Icon name="phone" />Zadzwoń: {contact.phone}</a>
+          <a class="btn btn-line" href={`mailto:${email}?subject=${encodeURIComponent(page.label)}`}>Napisz do nas</a>
+        </div>
+      </div>
+    </header>
+
+    <article class="wrap body">
+      <section class="facts">
+        <h2>{page.factsTitle}</h2>
+        <dl>
+          {page.facts.map(([name, value]) => (
+            <div><dt>{pl(name)}</dt><dd>{pl(value)}</dd></div>
+          ))}
+        </dl>
+      </section>
+      {
+        page.sections.map((s) => (
+          <section>
+            <h2>{pl(s.title)}</h2>
+            {s.text?.map((t) => <p>{pl(t)}</p>)}
+            {s.list && <ul>{s.list.map((i) => <li>{pl(i)}</li>)}</ul>}
+          </section>
+        ))
+      }
+      <section>
+        <h2>Częste pytania</h2>
+        {page.faq.map((f) => (
+          <Fragment><h3>{pl(f.q)}</h3><p>{pl(f.a)}</p></Fragment>
+        ))}
+      </section>
+      <section class="sources">
+        <p>{pl(`Informacje sprawdzone ${checkedOn.text} Przed złożeniem wniosku zawsze sprawdzamy aktualny regulamin. Dot-Eko nie jest instytucją publiczną i nie przyznaje dotacji.`)}</p>
+        {!business && <p>Źródła: {page.sources.map((s, i) => <Fragment>{i > 0 && ', '}<a href={s.url} rel="noopener">{s.name}</a></Fragment>)}</p>}
+      </section>
+    </article>
+  </main>
+  <Contact title={business ? undefined : 'Masz pytanie o dotację? Zadzwoń.'} />
+</Base>
+
+<style>
+  .top { padding-top: clamp(120px, 12vw, 160px); padding-bottom: clamp(48px, 6vw, 80px); background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 50%, var(--bg) 100%); }
+  .crumbs { display: flex; gap: 10px; align-items: center; margin-bottom: 14px; font-size: 1rem; color: #2c3b55; }
+  .crumbs a { padding-block: 10px; text-underline-offset: 3px; }
+  h1 { max-width: 17em; font-size: clamp(2.1rem, 4.4vw, 3.5rem); line-height: 1.06; letter-spacing: -0.038em; font-weight: 700; }
+  .answer { max-width: 38em; margin-top: 24px; font-size: clamp(1.1rem, 1.6vw, 1.25rem); color: #2c3b55; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+  .body { display: grid; gap: clamp(44px, 5vw, 68px); padding-block: clamp(20px, 3vw, 40px) var(--section); }
+  .body > section { max-width: 760px; }
+  .body h2 { margin-bottom: 18px; font-size: clamp(1.6rem, 2.6vw, 2.1rem); }
+  .body h3 { margin-top: 26px; margin-bottom: 6px; }
+  .body p + p, .body p + ul { margin-top: 14px; }
+  .body ul { display: grid; gap: 12px; }
+  .body li { position: relative; padding-left: 24px; }
+  .body li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 11px; height: 2px; background: var(--pen); }
+  .body > .facts { max-width: none; padding: clamp(22px, 3vw, 36px); background: var(--paper); border: 1px solid var(--rule); border-radius: 20px; }
+  .facts dl div { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); gap: 4px 28px; padding-block: 13px; border-top: 1px solid var(--rule); }
+  dt { color: var(--ink-soft); }
+  dd { font-weight: 600; }
+  .sources { padding-top: 22px; border-top: 1px solid var(--rule); font-size: 0.95rem; color: var(--ink-soft); }
+  .sources a { display: inline-block; padding-block: 4px; color: var(--pen); text-underline-offset: 3px; }
+
+  @media (max-width: 640px) { .facts dl div { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 520px) { .cta .btn { flex: 1 1 100%; } }
+</style>

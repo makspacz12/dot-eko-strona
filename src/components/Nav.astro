@@ -1,10 +1,18 @@
 ---
 import { company, contact, nav } from '../data/site';
+import { base } from '../lib/urls';
+
+interface Props {
+  /** False on subpages, where the menu leads back to the home page. */
+  home?: boolean;
+}
+const { home = true } = Astro.props;
+const prefix = home ? '' : base;
 ---
 
 <header class="bar">
   <div class="pill">
-    <a class="brand" href="#start" aria-label={`${company.name}, początek strony`}>
+    <a class="brand" href={home ? '#start' : base} aria-label={`${company.name}, początek strony`}>
       <svg class="mark" viewBox="0 0 34 34" aria-hidden="true">
         <rect x="1.5" y="1.5" width="31" height="31" rx="5" fill="#fff" stroke="#14223A" stroke-width="2"></rect>
         <path
@@ -18,7 +26,7 @@ import { company, contact, nav } from '../data/site';
       <span class="name">{company.name}</span>
     </a>
     <nav aria-label="Główna nawigacja">
-      {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+      {nav.map((item) => <a href={prefix + item.href}>{item.label}</a>)}
     </nav>
     <a class="btn btn-solid phone" href={`tel:${contact.tel}`}>{contact.phone}</a>
   </div>

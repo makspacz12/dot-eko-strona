@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import Nav from '../components/Nav.astro';
+import Contact from '../components/Contact.astro';
+import { base } from '../lib/urls';
+---
+
+<Base title="Nie ma takiej strony | Dot-Eko" description="Strona o tym adresie nie istnieje." noindex>
+  <Nav home={false} />
+  <main class="wrap">
+    <h1>Nie ma takiej strony</h1>
+    <p class="lead">Sprawdź adres albo przejdź na stronę główną. Linki do programów są na dole.</p>
+    <a class="btn btn-solid" href={base}>Strona główna</a>
+  </main>
+  <Contact title="Szukasz dotacji? Zadzwoń." />
+</Base>
+
+<style>
+  main { padding-block: 170px 110px; }
+  h1 { font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.05; }
+  .lead { margin-block: 20px 28px; }
+</style>

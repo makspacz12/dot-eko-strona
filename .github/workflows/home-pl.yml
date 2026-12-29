@@ -1,0 +1,44 @@
+name: Deploy to home.pl
+
+# Runs only after the repository variable SITE_URL is set (Settings, Secrets and variables, Actions).
+#   Variables: SITE_URL (https://domena.pl, without www), FTP_DIR (folder the domain points to, for example /)
+#   Secrets:   FTP_HOST, FTP_USER, FTP_PASSWORD
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: home-pl
+
+jobs:
+  deploy:
+    if: vars.SITE_URL != ''
+    runs-on: ubuntu-latest
+    env:
+      SITE_URL: ${{ vars.SITE_URL }}
+      SITE_BASE: /
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Upload over encrypted FTP
+        env:
+          FTP_HOST: ${{ secrets.FTP_HOST }}
+          FTP_USER: ${{ secrets.FTP_USER }}
+          LFTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+          FTP_DIR: ${{ vars.FTP_DIR || '/' }}
+        run: |
+          sudo apt-get install -y lftp
+          # Nothing is deleted on the server, so other files kept there are safe
+          lftp --env-password -u "$FTP_USER" "$FTP_HOST" -e "set ftp:ssl-force true; set ftp:ssl-protect-data true; mirror --reverse --verbose dist/ $FTP_DIR; bye"
+      - name: Tell Bing about the change
+        continue-on-error: true
+        run: node tools/indexnow.mjs "$SITE_URL"

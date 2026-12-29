@@ -1,7 +1,9 @@
 ---
 import { programs } from '../data/programs';
 import { rulesNote } from '../data/site';
+import { pageForProgram } from '../data/pages';
 import { pl } from '../lib/typo';
+import { base } from '../lib/urls';
 ---
 
 <section class="section" id="programy">
@@ -34,6 +36,7 @@ import { pl } from '../lib/typo';
                   <li>{pl(fact)}</li>
                 ))}
               </ul>
+              {pageForProgram[p.id] && <a class="more" href={`${base}${pageForProgram[p.id]}/`}>{pl(`${p.name}: pełne zasady i pomoc we wniosku`)}</a>}
             </div>
           </details>
         ))
@@ -73,6 +76,7 @@ import { pl } from '../lib/typo';
   .body ul { display: grid; gap: 10px; margin-top: 16px; }
   .body li { position: relative; padding-left: 24px; }
   .body li::before { content: ''; position: absolute; left: 0; top: 0.72em; width: 11px; height: 2px; background: var(--pen); }
+  .more { display: inline-block; margin-top: 14px; padding-block: 10px; color: var(--pen); font-weight: 600; text-underline-offset: 3px; }
   .note { margin-top: 24px; font-size: 0.95rem; color: var(--ink-soft); max-width: 50em; }
 
   @media (max-width: 760px) {

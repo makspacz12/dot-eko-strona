@@ -52,7 +52,7 @@ export const programs: Program[] = [
     what: 'Magazyn energii elektrycznej, magazyn ciepła oraz premia za falownik hybrydowy lub urządzenia wyprodukowane w Unii Europejskiej.',
     facts: [
       'Składa się jeden wniosek: wniosek o dofinansowanie jest jednocześnie wnioskiem o płatność.',
-      'Magazyn energii od 10 kWh: do 16 000 zł w net-billingu, do 8 000 zł w net-meteringu, do 30% kosztów.',
+      'Magazyn energii od 10 kWh, co najmniej dwa razy większy niż moc fotowoltaiki: do 16 000 zł w net-billingu, do 8 000 zł w net-meteringu, do 30% kosztów.',
       'Magazyn ciepła: do 1 000 zł. Premia: do 2 000 zł.',
       'Najpierw inwestycja, potem wniosek. Liczą się wydatki od 1 listopada 2025 r. Nabór trwa do 1 października 2027 r. lub do wyczerpania środków.',
     ],
@@ -68,7 +68,7 @@ export const programs: Program[] = [
       'Składa się jeden wniosek: wniosek o dofinansowanie jest jednocześnie wnioskiem o płatność.',
       'Zwrot do 90% kosztów, najwyżej 8 000 zł. Zbiorniki o łącznej pojemności co najmniej 2 m³.',
       'Dotacja dotyczy inwestycji już zakończonych. Liczą się koszty od 1 lipca 2024 r.',
-      'Wniosek składamy elektronicznie do wojewódzkiego funduszu.',
+      'Wniosek składamy elektronicznie do wojewódzkiego funduszu. Nabór trwa do 31 grudnia 2027 r. lub do wyczerpania środków.',
     ],
   },
   {

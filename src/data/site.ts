@@ -130,7 +130,7 @@ export const owner = {
 
 /** Page title and description for search engines. The whole country first; the home town is only mentioned in the contact details. */
 export const seo = {
-  title: 'Dot-Eko. Wnioski o dotacje dla firm i właścicieli domów w całej Polsce',
+  title: 'Wnioski o dotacje na pompy ciepła, OZE i ocieplenie | Dot-Eko',
   description:
     'Dot-Eko przygotowuje i rozlicza wnioski o dotacje: Czyste Powietrze, Moje Ciepło, magazyny energii. Zdalnie, dla firm i właścicieli domów w całej Polsce.',
 };
